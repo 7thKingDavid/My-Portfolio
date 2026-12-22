@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenT4Tech Academy | Student Dashboard</title>
+<style>
+:root{--navy:#102d63;--blue:#1764df;--blue2:#eaf2ff;--ink:#14213d;--muted:#64748b;--line:#e4ebf5;--bg:#f5f8fd;--white:#fff;--shadow:0 8px 24px rgba(24,62,120,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:linear-gradient(180deg,#102f68,#0d2754);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{text-align:center;padding:4px 8px 24px;border-bottom:1px solid #345184}.brand-logo{display:block;margin:0 auto 10px;width:56px;height:56px;border-radius:14px;object-fit:cover;background:#fff}.brand h2{font-size:19px;line-height:1.15;margin:0}.brand small{display:block;color:#a9c6f4;margin-top:7px;font-size:11px;letter-spacing:.08em}.course-heading{justify-content:flex-start}.course-heading .section-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#fff}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dbe8ff;padding:12px 13px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:550}.nav button .ico{width:22px;text-align:center;font-size:17px}.nav button:hover,.nav button.active{background:#1764df;color:white;box-shadow:0 6px 16px #071d4540}.portal-links{display:grid;gap:8px;padding-top:10px;border-top:1px solid #345184}.portal-links a{color:#c5d8f7;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:650}.portal-links a:hover{background:#153e7d;color:white}.profile-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid #dce8f7}
+.sidebar-note{margin-top:auto;background:#153e7d;border:1px solid #2c5593;border-radius:16px;padding:18px;text-align:center}.sidebar-note .cap{font-size:29px}.sidebar-note strong{display:block;margin:8px 0 4px}.sidebar-note p{font-size:12px;color:#c8dcff;margin:0}
+main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.topbar h1{font-size:25px;margin:0;letter-spacing:-.04em}.profile{display:flex;align-items:center;gap:10px;color:#334155;font-weight:600}.avatar{width:36px;height:36px;border-radius:50%;background:#1764df;color:white;display:grid;place-items:center;font-size:12px}
+.hero{border-radius:18px;padding:28px 34px;background:linear-gradient(110deg,#e5efff,#c9ddff 65%,#a9ccff);position:relative;overflow:hidden;margin-bottom:18px}.hero:after{content:"";position:absolute;width:240px;height:240px;border:35px solid #ffffff55;border-radius:50%;right:5%;top:-120px}.hero p{margin:0 0 7px;color:#28538f;font-weight:700;font-size:12px;letter-spacing:.13em;text-transform:uppercase}.hero h2{font-size:clamp(26px,4vw,42px);line-height:1.08;margin:0;letter-spacing:-.045em;max-width:720px;color:#102b5d}.hero h2 span{color:#1764df}
+.delivery{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:15px;padding:11px 14px;margin-bottom:23px;box-shadow:0 3px 12px #1d47700a}.toggle{display:flex;padding:4px;background:#f0f4fa;border-radius:12px;gap:3px}.toggle button{border:0;background:transparent;padding:9px 15px;border-radius:9px;color:#334155;font-weight:650}.toggle button.active{background:var(--blue);color:white;box-shadow:0 3px 9px #1764df40}.notice{color:#244e9a;font-size:13px;display:flex;gap:8px;align-items:center}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}.section-head h2{font-size:20px;margin:0}.count{background:#e3edff;color:#164da8;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:190px;position:relative}.search input,.toolbar select{width:100%;border:1px solid var(--line);background:white;border-radius:11px;padding:10px 12px;outline:none;color:var(--ink)}.search input:focus,.toolbar select:focus{border-color:#7eafff;box-shadow:0 0 0 3px #1764df18}
+.course-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.course{background:white;border:1px solid var(--line);border-radius:14px;padding:11px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;transition:.18s}.course:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1d477018}.course-art{height:88px;border-radius:9px;background:linear-gradient(135deg,#0e2854,#1764df);color:#d8eaff;display:grid;place-items:center;font-size:32px;font-weight:800;margin-bottom:11px;overflow:hidden}.course:nth-child(3n+2) .course-art{background:linear-gradient(135deg,#071c36,#087baf)}.course:nth-child(3n) .course-art{background:linear-gradient(135deg,#13213f,#405b8d)}.course h3{font-size:14px;line-height:1.25;margin:0 0 8px;min-height:52px;letter-spacing:-.015em}.meta{display:flex;gap:8px;flex-wrap:wrap;color:#53647e;font-size:11px;margin-top:auto;padding-top:7px}.price{margin-top:9px;background:#eaf2ff;color:#0c3e9e;text-align:center;border-radius:8px;padding:8px;font-size:16px;font-weight:800}.card-actions{display:flex;gap:7px;margin-top:8px}.card-actions button{flex:1;border:1px solid #d8e5fa;background:white;color:#1953aa;border-radius:8px;padding:7px 5px;font-size:11px;font-weight:700}.card-actions button.primary{background:#1764df;color:white;border-color:#1764df}
+.bottom-cta{margin-top:22px;border-radius:15px;background:linear-gradient(100deg,#e4efff,#d4e5ff);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}.bottom-cta strong{font-size:16px}.bottom-cta p{margin:3px 0 0;color:#4b6388;font-size:13px}.btn{border:0;border-radius:30px;background:var(--blue);color:white;padding:11px 18px;font-weight:700}.btn:hover{background:#0d4fbd}
+.view{display:none}.view.active{display:block}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.panel h2{margin:0 0 7px}.muted{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{background:#f5f8fd;border:1px solid var(--line);border-radius:12px;padding:16px}.step b{display:block;margin:8px 0 4px}.step .num{width:30px;height:30px;border-radius:9px;background:#dceaff;color:#1455b5;display:grid;place-items:center;font-weight:800}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#43536c}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;outline:none}.field textarea{min-height:90px;resize:vertical}.field.full{grid-column:1/-1}.form-actions{margin-top:15px;display:flex;gap:9px;align-items:center}.success{display:none;margin-top:13px;padding:12px;border-radius:9px;background:#e8f8ef;color:#17643a;font-size:13px}.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd5e1;border-radius:12px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0b1b35a8;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:white;border-radius:18px;padding:22px;box-shadow:0 24px 70px #0004}.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.modal h2{font-size:20px;margin:0}.close{border:0;background:#eef3fb;border-radius:8px;width:32px;height:32px;font-size:18px}.modal .muted{font-size:13px;margin:8px 0 16px}.modal-price{font-size:22px;font-weight:850;color:#174ca4;margin:12px 0}.footer{text-align:center;color:#8492a8;font-size:11px;margin-top:22px}
+@media(max-width:1250px){.course-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.app{grid-template-columns:200px 1fr}.course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:22px 18px}}
+@media(max-width:700px){.app{display:block}.sidebar{padding:12px;gap:10px}.brand{display:flex;align-items:center;text-align:left;padding:3px 7px 12px;gap:10px}.brand-logo{margin:0;width:38px;height:38px}.brand h2{font-size:16px}.brand small{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidebar-note{display:none}main{padding:17px 13px}.topbar h1{font-size:21px}.profile{font-size:12px}.hero{padding:23px 20px}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.course-art{height:72px}.course h3{font-size:13px;min-height:62px}.steps{grid-template-columns:1fr}.bottom-cta{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:390px){.course-grid{grid-template-columns:1fr}.course h3{min-height:0}.course-art{height:95px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><img class="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt="GenT4Tech Academy logo"><div><h2>GenT4Tech Academy</h2><small>LEARN • BUILD • GROW</small></div></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-view="dashboard"><span class="ico">⌂</span>Dashboard</button>
+    <button data-view="courses"><span class="ico">▤</span>Courses</button>
+    <button data-view="screening"><span class="ico">☑</span>Screening</button>
+    <button data-view="onboarding"><span class="ico">♧</span>Onboarding</button>
+  </nav>
+  <nav class="portal-links" aria-label="Academy resources">
+    <a href="academy.html">Academy home</a>
+    <a href="academy-dashboard.html">Founder CV</a>
+  </nav>
+  <div class="sidebar-note"><div class="cap">✦</div><strong>Learn. Build. Grow.</strong><p>Turning Starters to Standouts</p></div>
+</aside>
+<main>
+  <header class="topbar"><h1 id="pageTitle">GenT4Tech Academy</h1><div class="profile"><img class="profile-photo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/P-David-ProfilePic-nPv0OUi3knaTcCsteMtrl7ykiCkyVI.jpeg" alt="Eze David Azubuike, academy founder"><span>Student Portal</span></div></header>
+  <section class="hero"><p>Welcome to your next chapter</p><h2>Turning Starters to <span>Standouts</span></h2></section>
+
+  <section id="dashboard" class="view active">
+    <div class="delivery">
+      <div class="toggle" role="group" aria-label="Teaching mode">
+        <button class="active" data-mode="onsite">⌖ &nbsp; Onsite (On-ground)</button>
+        <button data-mode="online">▣ &nbsp; Online</button>
+      </div>
+      <div class="notice" id="modeNotice">ⓘ <span>Onsite classes are available for in-person learning.</span></div>
+    </div>
+    <div class="section-head"><h2>Our Courses</h2><span class="count">✦ &nbsp; 10 Courses Available</span></div>
+    <div class="toolbar"><div class="search"><input id="searchInput" type="search" placeholder="Search courses..." aria-label="Search courses"></div><select id="sortSelect" aria-label="Sort courses"><option value="default">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="short">Shortest duration</option></select></div>
+    <div class="course-grid" id="courseGrid"></div>
+    <div class="bottom-cta"><div><strong>Join Today and Build a Future-Ready Skill Set!</strong><p>Hands-on training. Expert instruction. Real-world projects.</p></div><button class="btn" onclick="showView('screening')">Start Your Journey →</button></div>
+  </section>
+
+  <section id="courses" class="view">
+    <div class="section-head course-heading"><img class="section-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt=""><h2>Course Catalogue</h2><span class="count">10 learning paths</span></div>
+    <p class="muted">Explore the available programmes and select a course to view its details.</p>
+    <div class="toolbar"><div class="search"><input id="searchInput2" type="search" placeholder="Find a course..."></div></div>
+    <div class="course-grid" id="courseGrid2"></div>
+  </section>
+
+  <section id="screening" class="view">
+    <div class="panel">
+      <h2>Student Screening</h2><p class="muted">Tell us a little about the learner. Our team can use these details to guide the best course placement.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><b>Share learner details</b><span class="muted">Name, age and contact information.</span></div>
+        <div class="step"><span class="num">2</span><b>Choose an area of interest</b><span class="muted">Select a course or tell us what you want to learn.</span></div>
+        <div class="step"><span class="num">3</span><b>Screening follow-up</b><span class="muted">The academy team will review the information and advise on next steps.</span></div>
+      </div>
+      <form id="screenForm" action="mailto:GenT4Tech.Academy@outlook.com?subject=Student%20screening%20request" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <div class="field"><label for="screenName">Learner's full name</label><input id="screenName" name="Learner name" required placeholder="Enter full name"></div>
+          <div class="field"><label for="screenAge">Learner's age</label><input id="screenAge" name="Learner age" type="number" min="1" required placeholder="Age"></div>
+          <div class="field"><label for="screenContact">Parent / learner phone or email</label><input id="screenContact" name="Parent or learner contact" required placeholder="Phone number or email"></div>
+          <div class="field"><label for="screenCourse">Course of interest</label><select id="screenCourse" name="Course of interest" required></select></div>
+          <div class="field full"><label for="screenNote">Anything we should know? (optional)</label><textarea id="screenNote" name="Additional notes" placeholder="Previous experience, learning goals, or questions"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="btn" type="submit">Prepare screening submission</button></div>
+        <div class="success" id="screenSuccess" role="status" aria-live="polite">
+          <p>Your details are ready. Choose both channels below; each app will open with your message, and you&apos;ll need to press Send there.</p>
+          <div class="form-actions"><a class="btn" id="screenEmailLink">Send by email</a><a class="btn" id="screenWhatsAppLink" target="_blank" rel="noopener noreferrer">Send by WhatsApp</a></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="onboarding" class="view">
+    <div class="panel">
+      <h2>Student Onboarding</h2><p class="muted">Use this section to prepare for registration after course guidance and screening.</p>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><b>Confirm your course</b><span class="muted">Choose the programme and teaching mode.</span></div>
+        <div class="step"><span class="num">02</span><b>Complete registration</b><span class="muted">Provide the learner and parent/guardian details.</span></div>
+        <div class="step"><span class="num">03</span><b>Get ready to learn</b><span class="muted">Receive your class schedule and onboarding instructions from the academy.</span></div>
+      </div>
+      <form id="onboardForm">
+        <div class="form-grid">
+          <div class="field"><label for="onName">Learner's full name</label><input id="onName" required placeholder="Enter full name"></div>
+          <div class="field"><label for="onEmail">Email address</label><input id="onEmail" type="email" required placeholder="name@example.com"></div>
+          <div class="field"><label for="onPhone">Phone number</label><input id="onPhone" required placeholder="+234..."></div>
+          <div class="field"><label for="onCourse">Selected course</label><select id="onCourse" required></select></div>
+          <div class="field"><label for="onMode">Teaching mode</label><select id="onMode"><option>Onsite (On-ground)</option><option>Online</option></select></div>
+          <div class="field"><label for="onGuardian">Parent / guardian name (if learner is under 18)</label><input id="onGuardian" placeholder="Parent or guardian name"></div>
+        </div>
+        <p class="muted" style="font-size:12px;margin:14px 0 0">Online class prices will be discussed during registration. Submitting this demo form does not process payment or complete enrolment.</p>
+        <div class="form-actions"><button class="btn" type="submit">Save onboarding details</button></div><div class="success" id="onSuccess">Your onboarding details have been captured in this demo.</div>
+      </form>
+    </div>
+  </section>
+  <div class="footer">© GenT4Tech Academy · Turning Starters to Standouts</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><div class="modal-head"><h2 id="modalTitle">Course details</h2><button class="close" aria-label="Close" onclick="closeModal()">×</button></div><p class="muted" id="modalDescription"></p><div class="modal-price" id="modalPrice"></div><p class="muted" id="modalMeta"></p><p class="muted" id="modalMode">Available for Onsite (On-ground) and Online teaching. Online class prices will be discussed during registration.</p><button class="btn" onclick="selectForScreening()">Continue to screening →</button></div>
+</div>
+<script>
+const courses=[
+{name:"Web Development Foundations",sub:"HTML, CSS & JavaScript",weeks:8,price:245000,age:"11+",icon:"</>"},
+{name:"React.js Frontend Development",sub:"",weeks:10,price:265000,age:"11+",icon:"⚛"},
+{name:"Next.js Full-Stack Web Apps",sub:"",weeks:12,price:380000,age:"11+",icon:"N"},
+{name:"Tailwind CSS & Modern UI Design",sub:"",weeks:6,price:440000,age:"11+",icon:"≋"},
+{name:"Python Programming for Beginners",sub:"",weeks:8,price:650000,age:"11+",icon:"Py"},
+{name:"Introduction to Artificial Intelligence & Prompt Engineering",sub:"",weeks:6,price:255000,age:"11+",icon:"AI"},
+{name:"Mobile App Development with React Native",sub:"",weeks:10,price:270000,age:"11+",icon:"▣"},
+{name:"UI/UX Design with Figma",sub:"",weeks:8,price:248000,age:"11+",icon:"◉"},
+{name:"Git, GitHub & Version Control",sub:"",weeks:4,price:130000,age:"11+",icon:"⌘"},
+{name:"Building Real Projects with AI Tools",sub:"v0, Cursor, ChatGPT",weeks:6,price:360000,age:"11+",icon:"✧"}
+];
+const money=n=>"₦"+n.toLocaleString("en-NG");
+function card(c,i){return `<article class="course"><div class="course-art">${c.icon}</div><h3>${c.name}${c.sub?`<br><span style="font-size:11px;font-weight:600;color:#53647e">(${c.sub})</span>`:""}</h3><div class="meta"><span>◷ ${c.weeks} weeks</span><span>•</span><span>♟ Ages ${c.age}</span></div><div class="price">${money(c.price)}</div><div class="card-actions"><button onclick="openCourse(${i})">View details</button><button class="primary" onclick="chooseCourse(${i})">Enquire</button></div></article>`}
+function render(target,filter="",sort="default"){let list=courses.map((c,i)=>({...c,index:i})).filter(c=>(c.name+" "+c.sub).toLowerCase().includes(filter.toLowerCase()));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="short")list.sort((a,b)=>a.weeks-b.weeks);document.getElementById(target).innerHTML=list.length?list.map(c=>card(c,c.index)).join(""):`<div class="empty">No courses match your search.</div>`}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));const titles={dashboard:"GenT4Tech Academy",courses:"Courses",screening:"Screening",onboarding:"Onboarding"};document.getElementById("pageTitle").textContent=titles[id];window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("modeNotice").innerHTML=b.dataset.mode==="online"?'ⓘ <span>Online class prices will be discussed during registration.</span>':'ⓘ <span>Onsite (On-ground) classes are available for in-person learning.</span>'}));
+document.getElementById("searchInput").addEventListener("input",e=>render("courseGrid",e.target.value,document.getElementById("sortSelect").value));
+document.getElementById("sortSelect").addEventListener("change",e=>render("courseGrid",document.getElementById("searchInput").value,e.target.value));
+document.getElementById("searchInput2").addEventListener("input",e=>render("courseGrid2",e.target.value));
+function openCourse(i){let c=courses[i];document.getElementById("modalTitle").textContent=c.name;document.getElementById("modalDescription").textContent=c.sub?`Topics: ${c.sub}`:"Explore this programme with guided lessons and practical work.";document.getElementById("modalPrice").textContent=money(c.price);document.getElementById("modalMeta").textContent=`${c.weeks} weeks · Ages ${c.age} · Onsite (On-ground) and Online options`;document.getElementById("courseModal").dataset.course=i;document.getElementById("courseModal").classList.add("show")}
+function closeModal(){document.getElementById("courseModal").classList.remove("show")}
+function chooseCourse(i){document.getElementById("screenCourse").value=String(i);document.getElementById("onCourse").value=String(i);showView("screening")}
+function selectForScreening(){let i=Number(document.getElementById("courseModal").dataset.course);closeModal();chooseCourse(i)}
+document.getElementById("courseModal").addEventListener("click",e=>{if(e.target.id==="courseModal")closeModal()});
+function fillCourses(){["screenCourse","onCourse"].forEach(id=>{document.getElementById(id).innerHTML='<option value="">Select a course</option>'+courses.map((c,i)=>`<option value="${i}">${c.name}</option>`).join("")})}
+document.getElementById("screenForm").addEventListener("submit",e=>{e.preventDefault();const course=document.getElementById("screenCourse").selectedOptions[0]?.textContent||"Not selected";const message=[`Learner name: ${document.getElementById("screenName").value.trim()}`,`Learner age: ${document.getElementById("screenAge").value}`,`Parent / learner contact: ${document.getElementById("screenContact").value.trim()}`,`Course of interest: ${course}`,`Additional notes: ${document.getElementById("screenNote").value.trim()||"None"}`].join("\n");document.getElementById("screenEmailLink").href=`mailto:GenT4Tech.Academy@outlook.com?subject=${encodeURIComponent("Student screening request")}&body=${encodeURIComponent(message)}`;document.getElementById("screenWhatsAppLink").href=`https://wa.me/2348155246010?text=${encodeURIComponent(message)}`;document.getElementById("screenSuccess").style.display="block";document.getElementById("screenSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
+document.getElementById("onboardForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("onSuccess").style.display="block";document.getElementById("onSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
+render("courseGrid");render("courseGrid2");fillCourses();
+</script>
+</body>
+</html>
