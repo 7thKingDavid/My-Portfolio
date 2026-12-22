@@ -10,7 +10,7 @@
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 .sidebar{background:linear-gradient(180deg,#102f68,#0d2754);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:24px}
-.brand{text-align:center;padding:4px 8px 24px;border-bottom:1px solid #345184}.brand-mark{margin:auto auto 10px;width:48px;height:48px;border-radius:15px;background:#fff;color:#1764df;display:grid;place-items:center;font-weight:900;font-size:26px}.brand h2{font-size:19px;line-height:1.15;margin:0}.brand small{display:block;color:#a9c6f4;margin-top:7px;font-size:11px;letter-spacing:.08em}
+.brand{text-align:center;padding:4px 8px 24px;border-bottom:1px solid #345184}.brand-logo{display:block;margin:0 auto 10px;width:56px;height:56px;border-radius:14px;object-fit:cover;background:#fff}.brand h2{font-size:19px;line-height:1.15;margin:0}.brand small{display:block;color:#a9c6f4;margin-top:7px;font-size:11px;letter-spacing:.08em}.course-heading{justify-content:flex-start}.course-heading .section-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#fff}
 .nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dbe8ff;padding:12px 13px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:550}.nav button .ico{width:22px;text-align:center;font-size:17px}.nav button:hover,.nav button.active{background:#1764df;color:white;box-shadow:0 6px 16px #071d4540}.portal-links{display:grid;gap:8px;padding-top:10px;border-top:1px solid #345184}.portal-links a{color:#c5d8f7;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:650}.portal-links a:hover{background:#153e7d;color:white}.profile-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid #dce8f7}
 .sidebar-note{margin-top:auto;background:#153e7d;border:1px solid #2c5593;border-radius:16px;padding:18px;text-align:center}.sidebar-note .cap{font-size:29px}.sidebar-note strong{display:block;margin:8px 0 4px}.sidebar-note p{font-size:12px;color:#c8dcff;margin:0}
 main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.topbar h1{font-size:25px;margin:0;letter-spacing:-.04em}.profile{display:flex;align-items:center;gap:10px;color:#334155;font-weight:600}.avatar{width:36px;height:36px;border-radius:50%;background:#1764df;color:white;display:grid;place-items:center;font-size:12px}
@@ -23,14 +23,14 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
 .modal-backdrop{display:none;position:fixed;inset:0;background:#0b1b35a8;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:white;border-radius:18px;padding:22px;box-shadow:0 24px 70px #0004}.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.modal h2{font-size:20px;margin:0}.close{border:0;background:#eef3fb;border-radius:8px;width:32px;height:32px;font-size:18px}.modal .muted{font-size:13px;margin:8px 0 16px}.modal-price{font-size:22px;font-weight:850;color:#174ca4;margin:12px 0}.footer{text-align:center;color:#8492a8;font-size:11px;margin-top:22px}
 @media(max-width:1250px){.course-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:980px){.app{grid-template-columns:200px 1fr}.course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:22px 18px}}
-@media(max-width:700px){.app{display:block}.sidebar{padding:12px;gap:10px}.brand{display:flex;align-items:center;text-align:left;padding:3px 7px 12px;gap:10px}.brand-mark{margin:0;width:38px;height:38px;font-size:20px}.brand h2{font-size:16px}.brand small{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidebar-note{display:none}main{padding:17px 13px}.topbar h1{font-size:21px}.profile{font-size:12px}.hero{padding:23px 20px}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.course-art{height:72px}.course h3{font-size:13px;min-height:62px}.steps{grid-template-columns:1fr}.bottom-cta{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:700px){.app{display:block}.sidebar{padding:12px;gap:10px}.brand{display:flex;align-items:center;text-align:left;padding:3px 7px 12px;gap:10px}.brand-logo{margin:0;width:38px;height:38px}.brand h2{font-size:16px}.brand small{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidebar-note{display:none}main{padding:17px 13px}.topbar h1{font-size:21px}.profile{font-size:12px}.hero{padding:23px 20px}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.course-art{height:72px}.course h3{font-size:13px;min-height:62px}.steps{grid-template-columns:1fr}.bottom-cta{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media(max-width:390px){.course-grid{grid-template-columns:1fr}.course h3{min-height:0}.course-art{height:95px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">G</div><div><h2>GenT4Tech Academy</h2><small>LEARN • BUILD • GROW</small></div></div>
+  <div class="brand"><img class="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt="GenT4Tech Academy logo"><div><h2>GenT4Tech Academy</h2><small>LEARN • BUILD • GROW</small></div></div>
   <nav class="nav" aria-label="Main navigation">
     <button class="active" data-view="dashboard"><span class="ico">⌂</span>Dashboard</button>
     <button data-view="courses"><span class="ico">▤</span>Courses</button>
@@ -62,7 +62,7 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
   </section>
 
   <section id="courses" class="view">
-    <div class="section-head"><h2>Course Catalogue</h2><span class="count">10 learning paths</span></div>
+    <div class="section-head course-heading"><img class="section-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt=""><h2>Course Catalogue</h2><span class="count">10 learning paths</span></div>
     <p class="muted">Explore the available programmes and select a course to view its details.</p>
     <div class="toolbar"><div class="search"><input id="searchInput2" type="search" placeholder="Find a course..."></div></div>
     <div class="course-grid" id="courseGrid2"></div>
@@ -76,15 +76,19 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
         <div class="step"><span class="num">2</span><b>Choose an area of interest</b><span class="muted">Select a course or tell us what you want to learn.</span></div>
         <div class="step"><span class="num">3</span><b>Screening follow-up</b><span class="muted">The academy team will review the information and advise on next steps.</span></div>
       </div>
-      <form id="screenForm">
+      <form id="screenForm" action="mailto:GenT4Tech.Academy@outlook.com?subject=Student%20screening%20request" method="post" enctype="text/plain">
         <div class="form-grid">
-          <div class="field"><label for="screenName">Learner's full name</label><input id="screenName" required placeholder="Enter full name"></div>
-          <div class="field"><label for="screenAge">Learner's age</label><input id="screenAge" type="number" min="1" required placeholder="Age"></div>
-          <div class="field"><label for="screenContact">Parent / learner phone or email</label><input id="screenContact" required placeholder="Phone number or email"></div>
-          <div class="field"><label for="screenCourse">Course of interest</label><select id="screenCourse" required></select></div>
-          <div class="field full"><label for="screenNote">Anything we should know? (optional)</label><textarea id="screenNote" placeholder="Previous experience, learning goals, or questions"></textarea></div>
+          <div class="field"><label for="screenName">Learner's full name</label><input id="screenName" name="Learner name" required placeholder="Enter full name"></div>
+          <div class="field"><label for="screenAge">Learner's age</label><input id="screenAge" name="Learner age" type="number" min="1" required placeholder="Age"></div>
+          <div class="field"><label for="screenContact">Parent / learner phone or email</label><input id="screenContact" name="Parent or learner contact" required placeholder="Phone number or email"></div>
+          <div class="field"><label for="screenCourse">Course of interest</label><select id="screenCourse" name="Course of interest" required></select></div>
+          <div class="field full"><label for="screenNote">Anything we should know? (optional)</label><textarea id="screenNote" name="Additional notes" placeholder="Previous experience, learning goals, or questions"></textarea></div>
         </div>
-        <div class="form-actions"><button class="btn" type="submit">Submit screening details</button></div><div class="success" id="screenSuccess">Your screening details have been captured in this demo. The next step is onboarding.</div>
+        <div class="form-actions"><button class="btn" type="submit">Prepare screening submission</button></div>
+        <div class="success" id="screenSuccess" role="status" aria-live="polite">
+          <p>Your details are ready. Choose both channels below; each app will open with your message, and you&apos;ll need to press Send there.</p>
+          <div class="form-actions"><a class="btn" id="screenEmailLink">Send by email</a><a class="btn" id="screenWhatsAppLink" target="_blank" rel="noopener noreferrer">Send by WhatsApp</a></div>
+        </div>
       </form>
     </div>
   </section>
@@ -146,7 +150,7 @@ function chooseCourse(i){document.getElementById("screenCourse").value=String(i)
 function selectForScreening(){let i=Number(document.getElementById("courseModal").dataset.course);closeModal();chooseCourse(i)}
 document.getElementById("courseModal").addEventListener("click",e=>{if(e.target.id==="courseModal")closeModal()});
 function fillCourses(){["screenCourse","onCourse"].forEach(id=>{document.getElementById(id).innerHTML='<option value="">Select a course</option>'+courses.map((c,i)=>`<option value="${i}">${c.name}</option>`).join("")})}
-document.getElementById("screenForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("screenSuccess").style.display="block";document.getElementById("screenSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
+document.getElementById("screenForm").addEventListener("submit",e=>{e.preventDefault();const course=document.getElementById("screenCourse").selectedOptions[0]?.textContent||"Not selected";const message=[`Learner name: ${document.getElementById("screenName").value.trim()}`,`Learner age: ${document.getElementById("screenAge").value}`,`Parent / learner contact: ${document.getElementById("screenContact").value.trim()}`,`Course of interest: ${course}`,`Additional notes: ${document.getElementById("screenNote").value.trim()||"None"}`].join("\n");document.getElementById("screenEmailLink").href=`mailto:GenT4Tech.Academy@outlook.com?subject=${encodeURIComponent("Student screening request")}&body=${encodeURIComponent(message)}`;document.getElementById("screenWhatsAppLink").href=`https://wa.me/2348155246010?text=${encodeURIComponent(message)}`;document.getElementById("screenSuccess").style.display="block";document.getElementById("screenSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("onboardForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("onSuccess").style.display="block";document.getElementById("onSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
 render("courseGrid");render("courseGrid2");fillCourses();
 </script>

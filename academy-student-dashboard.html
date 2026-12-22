@@ -76,15 +76,19 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
         <div class="step"><span class="num">2</span><b>Choose an area of interest</b><span class="muted">Select a course or tell us what you want to learn.</span></div>
         <div class="step"><span class="num">3</span><b>Screening follow-up</b><span class="muted">The academy team will review the information and advise on next steps.</span></div>
       </div>
-      <form id="screenForm">
+      <form id="screenForm" action="mailto:GenT4Tech.Academy@outlook.com?subject=Student%20screening%20request" method="post" enctype="text/plain">
         <div class="form-grid">
-          <div class="field"><label for="screenName">Learner's full name</label><input id="screenName" required placeholder="Enter full name"></div>
-          <div class="field"><label for="screenAge">Learner's age</label><input id="screenAge" type="number" min="1" required placeholder="Age"></div>
-          <div class="field"><label for="screenContact">Parent / learner phone or email</label><input id="screenContact" required placeholder="Phone number or email"></div>
-          <div class="field"><label for="screenCourse">Course of interest</label><select id="screenCourse" required></select></div>
-          <div class="field full"><label for="screenNote">Anything we should know? (optional)</label><textarea id="screenNote" placeholder="Previous experience, learning goals, or questions"></textarea></div>
+          <div class="field"><label for="screenName">Learner's full name</label><input id="screenName" name="Learner name" required placeholder="Enter full name"></div>
+          <div class="field"><label for="screenAge">Learner's age</label><input id="screenAge" name="Learner age" type="number" min="1" required placeholder="Age"></div>
+          <div class="field"><label for="screenContact">Parent / learner phone or email</label><input id="screenContact" name="Parent or learner contact" required placeholder="Phone number or email"></div>
+          <div class="field"><label for="screenCourse">Course of interest</label><select id="screenCourse" name="Course of interest" required></select></div>
+          <div class="field full"><label for="screenNote">Anything we should know? (optional)</label><textarea id="screenNote" name="Additional notes" placeholder="Previous experience, learning goals, or questions"></textarea></div>
         </div>
-        <div class="form-actions"><button class="btn" type="submit">Submit screening details</button></div><div class="success" id="screenSuccess">Your screening details have been captured in this demo. The next step is onboarding.</div>
+        <div class="form-actions"><button class="btn" type="submit">Prepare screening submission</button></div>
+        <div class="success" id="screenSuccess" role="status" aria-live="polite">
+          <p>Your details are ready. Choose both channels below; each app will open with your message, and you&apos;ll need to press Send there.</p>
+          <div class="form-actions"><a class="btn" id="screenEmailLink">Send by email</a><a class="btn" id="screenWhatsAppLink" target="_blank" rel="noopener noreferrer">Send by WhatsApp</a></div>
+        </div>
       </form>
     </div>
   </section>
@@ -146,7 +150,7 @@ function chooseCourse(i){document.getElementById("screenCourse").value=String(i)
 function selectForScreening(){let i=Number(document.getElementById("courseModal").dataset.course);closeModal();chooseCourse(i)}
 document.getElementById("courseModal").addEventListener("click",e=>{if(e.target.id==="courseModal")closeModal()});
 function fillCourses(){["screenCourse","onCourse"].forEach(id=>{document.getElementById(id).innerHTML='<option value="">Select a course</option>'+courses.map((c,i)=>`<option value="${i}">${c.name}</option>`).join("")})}
-document.getElementById("screenForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("screenSuccess").style.display="block";document.getElementById("screenSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
+document.getElementById("screenForm").addEventListener("submit",e=>{e.preventDefault();const course=document.getElementById("screenCourse").selectedOptions[0]?.textContent||"Not selected";const message=[`Learner name: ${document.getElementById("screenName").value.trim()}`,`Learner age: ${document.getElementById("screenAge").value}`,`Parent / learner contact: ${document.getElementById("screenContact").value.trim()}`,`Course of interest: ${course}`,`Additional notes: ${document.getElementById("screenNote").value.trim()||"None"}`].join("\n");document.getElementById("screenEmailLink").href=`mailto:GenT4Tech.Academy@outlook.com?subject=${encodeURIComponent("Student screening request")}&body=${encodeURIComponent(message)}`;document.getElementById("screenWhatsAppLink").href=`https://wa.me/2348155246010?text=${encodeURIComponent(message)}`;document.getElementById("screenSuccess").style.display="block";document.getElementById("screenSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("onboardForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("onSuccess").style.display="block";document.getElementById("onSuccess").scrollIntoView({behavior:"smooth",block:"nearest"})});
 render("courseGrid");render("courseGrid2");fillCourses();
 </script>

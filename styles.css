@@ -824,6 +824,25 @@ section {
     gap: 1.5rem;
 }
 
+.form-feedback {
+    padding: 1rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.form-feedback[hidden] {
+    display: none;
+}
+
+.form-feedback a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
 .form-group {
     display: flex;
     flex-direction: column;

@@ -661,34 +661,64 @@
         </div>
         <div class="courses-grid">
             <div class="course-card">
-                <div class="course-icon">🛡️</div>
-                <h3>Cybersecurity</h3>
-                <p>Master the principles of protecting systems, networks, and data from digital attacks and threats.</p>
+                <div class="course-icon">&lt;/&gt;</div>
+                <h3>Web Development Foundations</h3>
+                <p>Start building websites with HTML, CSS, and JavaScript through guided, hands-on practice.</p>
+                <p>8 weeks · Ages 11+</p>
             </div>
             <div class="course-card">
-                <div class="course-icon">💻</div>
-                <h3>Web Development</h3>
-                <p>Learn to build modern, responsive websites and web applications using the latest technologies.</p>
+                <div class="course-icon">R</div>
+                <h3>React.js Frontend Development</h3>
+                <p>Build interactive, component-based interfaces with React and modern frontend patterns.</p>
+                <p>10 weeks · Ages 11+</p>
             </div>
             <div class="course-card">
-                <div class="course-icon">🎨</div>
-                <h3>UI/UX Design</h3>
-                <p>Create beautiful and intuitive user interfaces and experiences that users love.</p>
+                <div class="course-icon">N</div>
+                <h3>Next.js Full-Stack Web Apps</h3>
+                <p>Create full-stack web applications with Next.js and production-ready development practices.</p>
+                <p>12 weeks · Ages 11+</p>
             </div>
             <div class="course-card">
-                <div class="course-icon">📊</div>
-                <h3>Data Analysis</h3>
-                <p>Extract insights from data using statistical methods and data visualization techniques.</p>
+                <div class="course-icon">T</div>
+                <h3>Tailwind CSS &amp; Modern UI Design</h3>
+                <p>Design responsive interfaces and build polished layouts with Tailwind CSS.</p>
+                <p>6 weeks · Ages 11+</p>
             </div>
             <div class="course-card">
-                <div class="course-icon">✅</div>
-                <h3>QA Testing</h3>
-                <p>Ensure software quality through comprehensive testing strategies and automation frameworks.</p>
+                <div class="course-icon">Py</div>
+                <h3>Python Programming for Beginners</h3>
+                <p>Learn programming fundamentals and write your first useful Python applications.</p>
+                <p>8 weeks · Ages 11+</p>
             </div>
             <div class="course-card">
-                <div class="course-icon">📱</div>
-                <h3>Mobile App Development</h3>
-                <p>Build powerful mobile applications for iOS and Android platforms with modern frameworks.</p>
+                <div class="course-icon">AI</div>
+                <h3>Introduction to Artificial Intelligence &amp; Prompt Engineering</h3>
+                <p>Explore AI concepts and learn to write effective prompts for generative tools.</p>
+                <p>6 weeks · Ages 11+</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">RN</div>
+                <h3>Mobile App Development with React Native</h3>
+                <p>Build mobile applications for iOS and Android using React Native.</p>
+                <p>10 weeks · Ages 11+</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">F</div>
+                <h3>UI/UX Design with Figma</h3>
+                <p>Learn user-centred design and create interface prototypes with Figma.</p>
+                <p>8 weeks · Ages 11+</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">Git</div>
+                <h3>Git, GitHub &amp; Version Control</h3>
+                <p>Track changes, collaborate with others, and manage code with Git and GitHub.</p>
+                <p>4 weeks · Ages 11+</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">v0</div>
+                <h3>Building Real Projects with AI Tools</h3>
+                <p>Build practical projects with AI-assisted tools including v0, Cursor, and ChatGPT.</p>
+                <p>6 weeks · Ages 11+</p>
             </div>
         </div>
     </section>
@@ -771,7 +801,7 @@
                     <div class="contact-icon">✉️</div>
                     <div class="contact-text">
                         <h4>Personal Email</h4>
-                        <p><a href="mailto:ezedavid868@gmail.com">ezedavid868@gmail.com</a></p>
+                        <p><a href="mailto:ezedavidazubuike@gmail.com">ezedavidazubuike@gmail.com</a></p>
                     </div>
                 </div>
                 <div class="contact-item">
@@ -782,7 +812,7 @@
                     </div>
                 </div>
             </div>
-            <form class="contact-form">
+            <form class="contact-form" action="mailto:GenT4Tech.Academy@outlook.com?subject=Academy%20enquiry" method="post" enctype="text/plain">
                 <div class="form-group">
                     <label for="name">Your Name</label>
                     <input type="text" id="name" name="name" required>
@@ -803,7 +833,11 @@
                     <label for="message">Message</label>
                     <textarea id="message" name="message" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Prepare Message</button>
+                <div id="academyContactFeedback" class="form-feedback" role="status" aria-live="polite" hidden>
+                    <p>Your message is ready. Choose email and WhatsApp; each app will open with the message, and you&apos;ll need to press Send there.</p>
+                    <p><a id="academyEmailLink">Send by email</a> · <a id="academyWhatsAppLink" target="_blank" rel="noopener noreferrer">Send by WhatsApp</a></p>
+                </div>
             </form>
         </div>
     </section>
@@ -837,13 +871,29 @@
             });
         });
 
-        // Form Submission
+        // Prepare user-controlled email and WhatsApp drafts; delivery requires the visitor to press Send.
         const form = document.querySelector('.contact-form');
+        const formFeedback = document.getElementById('academyContactFeedback');
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('name').value;
-            alert(`Thank you, ${name}! Your message has been sent. We'll contact you soon.`);
-            form.reset();
+            const values = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                course: document.getElementById('course').value.trim(),
+                message: document.getElementById('message').value.trim()
+            };
+            const body = [
+                `Name: ${values.name}`,
+                `Email: ${values.email}`,
+                `Phone: ${values.phone || 'Not provided'}`,
+                `Course: ${values.course || 'Not provided'}`,
+                `Message: ${values.message}`
+            ].join('\n');
+            document.getElementById('academyEmailLink').href = `mailto:GenT4Tech.Academy@outlook.com?subject=${encodeURIComponent('GenT4Tech Academy enquiry')}&body=${encodeURIComponent(body)}`;
+            document.getElementById('academyWhatsAppLink').href = `https://wa.me/2348155246010?text=${encodeURIComponent(body)}`;
+            formFeedback.hidden = false;
+            formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
 
         // Smooth scroll for navigation
