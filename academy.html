@@ -509,6 +509,21 @@
 
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0.25rem;
+                padding: 1rem;
+                background: rgba(10, 22, 40, 0.98);
+                border-top: 1px solid rgba(0, 212, 212, 0.25);
+                box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.75rem 0.5rem;
             }
 
             .mobile-menu {
@@ -581,6 +596,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#courses">Courses</a></li>
                 <li><a href="#services">Services</a></li>
+                <li><a href="academy-dashboard.html">Founder Profile</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="mobile-menu">
@@ -814,7 +830,7 @@
             link.addEventListener('click', function() {
                 links.forEach(l => l.classList.remove('active'));
                 this.classList.add('active');
-                if (navLinks.style.display === 'flex') {
+                if (this.getAttribute('href').startsWith('#') && navLinks.style.display === 'flex') {
                     navLinks.style.display = 'none';
                 }
             });
