@@ -1,6 +1,6 @@
 Portfolio Website
 Frontend Developer | Eze David Azubuike
-🚀 Live Demo: (https://new-portfolio-beige-pi.vercel.app/)
+🚀 Live Demo: (https://ezedavid-portfolio.vercel.app/)
 🔧 Built With: HTML, CSS, JavaScript, GitHub.
 
 📌 Overview
@@ -33,8 +33,8 @@ This project is licensed under the MIT License.
 📬 Contact
 Let’s connect!
 
-Email: ezedavid868@gmail.com
+Email: ezedavidazubuike@gmail.com
 
 LinkedIn:https://www.linkedin.com/in/eze-david-azubuike/
 
-Portfolio: https://new-portfolio-beige-pi.vercel.app/
+Portfolio: https://ezedavid-portfolio.vercel.app/
