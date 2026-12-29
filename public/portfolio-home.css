@@ -70,3 +70,5 @@ body.cv-open{overflow:hidden}
 @media(max-width:560px){.footer.site-footer{padding-top:56px}.footer-grid{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.cv-panel{animation:none}}
 @media print{.cv-modal{display:none!important}}
+.hero h1 .hero-role{display:block;margin-top:14px;font-family:"DM Sans",sans-serif;font-size:clamp(16px,1.7vw,19px);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--teal)}
+@media(max-width:560px){.hero h1 .hero-role{margin-top:10px;font-size:15px}}

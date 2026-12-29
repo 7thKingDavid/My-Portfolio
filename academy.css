@@ -1379,3 +1379,27 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* SEO heading hierarchy helpers */
+.catalog-hero .section-title {
+  max-width: 24ch;
+}
+
+.catalog-hero .h1-sub {
+  display: block;
+  margin-top: 12px;
+  color: #c9d7ee;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.9vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@media (max-width: 560px) {
+  .catalog-hero .h1-sub {
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+}
