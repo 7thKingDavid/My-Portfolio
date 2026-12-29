@@ -1102,14 +1102,27 @@ a:focus-visible {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--yellow-400);
-  color: var(--navy-900);
-  box-shadow: 0 14px 34px rgba(6, 26, 58, 0.32);
+  background: #25d366;
+  color: var(--white);
+  box-shadow: 0 12px 30px rgba(9, 90, 47, 0.42);
   text-decoration: none;
+  transform-origin: 50% -12px;
+  animation: wa-dangle 5.5s ease-in-out infinite;
 }
 
 .floating-whatsapp:hover {
-  background: var(--yellow-300);
+  background: #1fbe5a;
+}
+
+@keyframes wa-dangle {
+  0%,
+  100% {
+    transform: rotate(7deg);
+  }
+
+  50% {
+    transform: rotate(-7deg);
+  }
 }
 
 /* Responsive */
@@ -1128,11 +1141,14 @@ a:focus-visible {
     display: inline-flex;
   }
 
-  .nav-links {
+  .site-header nav {
     position: absolute;
     top: 100%;
     right: 0;
     left: 0;
+  }
+
+  .nav-links {
     display: none;
     flex-direction: column;
     align-items: stretch;
@@ -1198,7 +1214,7 @@ a:focus-visible {
   }
 
   .brand {
-    gap: 9px;
+    gap: 8px;
   }
 
   .brand-logo {
@@ -1297,8 +1313,19 @@ a:focus-visible {
   }
 
   .footer-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links a,
+  .footer-contact a,
+  .footer-contact span {
+    font-size: 0.82rem;
+    line-height: 1.5;
   }
 
   .footer-bottom {
@@ -1330,12 +1357,19 @@ a:focus-visible {
 }
 
 @media (max-width: 420px) {
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+
   .brand-sub {
-    display: none;
+    margin-top: 4px;
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
   }
 
   .brand-name {
-    font-size: 0.98rem;
+    font-size: 0.9rem;
   }
 
   .hero-eyebrow {
