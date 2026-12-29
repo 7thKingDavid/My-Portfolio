@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GenT4Tech Digital Solutions &amp; Academy | Student Portal</title>
-<link rel="icon" type="image/jpeg" href="Styles/images/gent4tech-logo.jpg">
+<link rel="icon" type="image/png" href="Styles/images/gent4tech-logo.png">
 <style>
 :root{--navy:#102d63;--blue:#1764df;--blue2:#eaf2ff;--ink:#14213d;--muted:#64748b;--line:#e4ebf5;--bg:#f5f8fd;--white:#fff;--shadow:0 8px 24px rgba(24,62,120,.08)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 .sidebar{background:linear-gradient(180deg,#102f68,#0d2754);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:24px}
-.brand{text-align:center;padding:4px 8px 24px;border-bottom:1px solid #345184}.brand-logo{display:block;margin:0 auto 10px;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#0b4dd8}.brand h2{font-size:19px;line-height:1.15;margin:0}.brand small{display:block;color:#ffd84d;margin-top:7px;font-size:10px;letter-spacing:.08em}.course-heading{justify-content:flex-start}.course-heading .section-logo{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#0b4dd8}
+.brand{text-align:center;padding:4px 8px 24px;border-bottom:1px solid #345184}.brand-logo{display:block;margin:0 auto 10px;width:56px;height:56px;border-radius:50%;object-fit:contain}.brand h2{font-size:19px;line-height:1.15;margin:0}.brand small{display:block;color:#ffd84d;margin-top:7px;font-size:10px;letter-spacing:.08em}.course-heading{justify-content:flex-start}.course-heading .section-logo{width:38px;height:38px;border-radius:50%;object-fit:contain}
 .nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dbe8ff;padding:12px 13px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:550}.nav button .ico{width:22px;text-align:center;font-size:17px}.nav button:hover,.nav button.active{background:#1764df;color:white;box-shadow:0 6px 16px #071d4540}.portal-links{display:grid;gap:8px;padding-top:10px;border-top:1px solid #345184}.portal-links a{color:#c5d8f7;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:650}.portal-links a:hover{background:#153e7d;color:white}.profile-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid #dce8f7}
 .sidebar-note{margin-top:auto;background:#153e7d;border:1px solid #2c5593;border-radius:16px;padding:18px;text-align:center}.sidebar-note .cap{font-size:29px}.sidebar-note strong{display:block;margin:8px 0 4px}.sidebar-note p{font-size:12px;color:#c8dcff;margin:0}
 main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.topbar h1{font-size:25px;margin:0;letter-spacing:-.04em}.profile{display:flex;align-items:center;gap:10px;color:#334155;font-weight:600}.avatar{width:36px;height:36px;border-radius:50%;background:#1764df;color:white;display:grid;place-items:center;font-size:12px}
@@ -31,7 +31,7 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><img class="brand-logo" src="Styles/images/gent4tech-logo.jpg" alt="GenT4Tech Digital Solutions &amp; Academy logo"><div><h2>GenT4Tech</h2><small>DIGITAL SOLUTIONS &amp; ACADEMY</small></div></div>
+  <div class="brand"><img class="brand-logo" src="Styles/images/gent4tech-logo.png" alt="GenT4Tech Digital Solutions &amp; Academy logo"><div><h2>GenT4Tech</h2><small>DIGITAL SOLUTIONS &amp; ACADEMY</small></div></div>
   <nav class="nav" aria-label="Main navigation">
     <button class="active" data-view="dashboard"><span class="ico">⌂</span>Dashboard</button>
     <button data-view="courses"><span class="ico">▤</span>Courses</button>
@@ -64,7 +64,7 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
   </section>
 
   <section id="courses" class="view">
-    <div class="section-head course-heading"><img class="section-logo" src="Styles/images/gent4tech-logo.jpg" alt=""><h2>Course Catalogue</h2><span class="count">10 learning paths</span></div>
+    <div class="section-head course-heading"><img class="section-logo" src="Styles/images/gent4tech-logo.png" alt=""><h2>Course Catalogue</h2><span class="count">10 learning paths</span></div>
     <p class="muted">Explore the available programmes and select a course to view its details.</p>
     <div class="toolbar"><div class="search"><input id="searchInput2" type="search" placeholder="Find a course..."></div></div>
     <div class="course-grid" id="courseGrid2"></div>

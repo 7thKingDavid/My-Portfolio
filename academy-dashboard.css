@@ -29,7 +29,7 @@ body.dark .site-header{background:rgba(7,24,39,.9);border-color:#20394e}body.dar
 /* GenT4Tech brand header */
 .site-header{background:rgba(6,26,58,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.14)}
 .site-header .brand{color:#fff;gap:12px}
-.site-header .brand-logo-header{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.site-header .brand-logo-header{width:42px;height:42px;border-radius:50%;object-fit:contain;flex:0 0 auto}
 .site-header .brand-header-copy{display:flex;flex-direction:column;min-width:0;line-height:1.05}
 .site-header .brand-name{font-family:Manrope,sans-serif;font-size:15px;font-weight:800;letter-spacing:.01em;color:#fff;white-space:nowrap}
 .site-header .brand-tagline{margin-top:4px;font-family:Manrope,sans-serif;font-size:8px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#ffd84d;white-space:nowrap}
