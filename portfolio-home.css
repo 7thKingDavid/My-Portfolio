@@ -72,3 +72,12 @@ body.cv-open{overflow:hidden}
 @media print{.cv-modal{display:none!important}}
 .hero h1 .hero-role{display:block;margin-top:14px;font-family:"DM Sans",sans-serif;font-size:clamp(16px,1.7vw,19px);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--teal)}
 @media(max-width:560px){.hero h1 .hero-role{margin-top:10px;font-size:15px}}
+.extra-panel h2 span{color:#ffd84d}
+.hero-number{right:0;bottom:auto;top:calc(100% + 10px)}
+.hero-visual{margin-bottom:34px}
+.hero-number span,.hero-kicker,.hero-bottom{color:#5c6d82}
+.section-note{color:#55647a}
+.menu-toggle span{transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}

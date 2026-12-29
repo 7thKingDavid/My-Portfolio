@@ -12,8 +12,14 @@ menuToggle.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
 });
 
-navLinks.querySelectorAll("a").forEach((link) => {
+document.querySelectorAll(".site-header a").forEach((link) => {
   link.addEventListener("click", () => setMenuOpen(false));
+});
+
+document.addEventListener("click", (event) => {
+  if (!navLinks.classList.contains("open")) return;
+  if (navLinks.contains(event.target) || menuToggle.contains(event.target)) return;
+  setMenuOpen(false);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -70,6 +76,7 @@ if (cvDialog && typeof cvDialog.showModal === "function") {
 
   cvDialog.addEventListener("close", () => {
     document.body.classList.remove("cv-open");
-    lastTrigger?.focus({ preventScroll: true });
+    const target = lastTrigger?.offsetParent ? lastTrigger : menuToggle;
+    if (target?.offsetParent) target.focus({ preventScroll: true });
   });
 }
