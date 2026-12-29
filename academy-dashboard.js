@@ -4,7 +4,7 @@ const themeToggle = document.getElementById("themeToggle");
 const printCv = document.getElementById("printCv");
 const copyEmail = document.getElementById("copyEmail");
 const copyFeedback = document.getElementById("copyFeedback");
-const email = "ezedavidazubuike@gmail.com";
+const email = "gent4tech.academy@outlook.com";
 
 menuToggle.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");

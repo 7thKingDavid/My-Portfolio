@@ -1,911 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GenT4Tech Academy - Turning Starters to Standouts</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-blue: #003366;
-            --secondary-blue: #0066cc;
-            --accent-teal: #00d4d4;
-            --gold: #ffc107;
-            --text-primary: #ffffff;
-            --text-secondary: #e0e0e0;
-            --dark-bg: #0a1628;
-            --card-bg: #1a2a4a;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, var(--dark-bg) 0%, #0f2340 100%);
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 22, 40, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 2px solid var(--accent-teal);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--accent-teal);
-        }
-
-        .logo img {
-            width: 40px;
-            height: 40px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--accent-teal);
-            text-shadow: 0 0 10px var(--accent-teal);
-        }
-
-        .mobile-menu {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-        }
-
-        .mobile-menu span {
-            width: 25px;
-            height: 3px;
-            background: var(--accent-teal);
-            border-radius: 2px;
-        }
-
-        /* Hero Section */
-        .hero {
-            margin-top: 60px;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #003d5c 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, var(--accent-teal) 0%, transparent 70%);
-            opacity: 0.1;
-            border-radius: 50%;
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-text h1 {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .hero-text h1 .highlight {
-            color: var(--gold);
-        }
-
-        .hero-tagline {
-            font-size: 1.3rem;
-            color: var(--accent-teal);
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-        }
-
-        .hero-description {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: var(--gold);
-            color: var(--primary-blue);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--accent-teal);
-            border: 2px solid var(--accent-teal);
-        }
-
-        .btn-secondary:hover {
-            background: var(--accent-teal);
-            color: var(--dark-bg);
-        }
-
-        .hero-image {
-            position: relative;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(0, 212, 212, 0.2);
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        /* About Section */
-        .about {
-            padding: 4rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .section-header .subtitle {
-            color: var(--accent-teal);
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        .about-content {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            border-left: 4px solid var(--gold);
-            line-height: 1.8;
-        }
-
-        /* Founder Section */
-        .founder {
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 212, 212, 0.05));
-        }
-
-        .founder-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .founder-image {
-            position: relative;
-        }
-
-        .founder-image img {
-            width: 100%;
-            max-width: 350px;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(0, 212, 212, 0.2);
-            border: 3px solid var(--accent-teal);
-        }
-
-        .founder-text h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--gold);
-        }
-
-        .founder-text p {
-            margin-bottom: 1rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        /* Courses Section */
-        .courses {
-            padding: 4rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .courses-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .course-card {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .course-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, var(--accent-teal), transparent);
-            opacity: 0.1;
-            transition: left 0.5s ease;
-        }
-
-        .course-card:hover::before {
-            left: 100%;
-        }
-
-        .course-card:hover {
-            border-color: var(--accent-teal);
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 212, 212, 0.2);
-        }
-
-        .course-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .course-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: var(--gold);
-        }
-
-        .course-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* Services Section */
-        .services {
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 212, 212, 0.05));
-        }
-
-        .services-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .service-item {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            border-left: 4px solid var(--gold);
-            transition: all 0.3s ease;
-        }
-
-        .service-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 10px 30px rgba(0, 212, 212, 0.2);
-        }
-
-        .service-item h4 {
-            color: var(--gold);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .service-item p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 4rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-
-        .contact-info {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 2px solid var(--accent-teal);
-        }
-
-        .contact-item {
-            margin-bottom: 1.5rem;
-            display: flex;
-            gap: 1rem;
-        }
-
-        .contact-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--accent-teal);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--dark-bg);
-            flex-shrink: 0;
-        }
-
-        .contact-text h4 {
-            color: var(--gold);
-            margin-bottom: 0.3rem;
-        }
-
-        .contact-text p {
-            color: var(--text-secondary);
-        }
-
-        .contact-text a {
-            color: var(--accent-teal);
-            text-decoration: none;
-        }
-
-        .contact-text a:hover {
-            text-decoration: underline;
-        }
-
-        .contact-form {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 2px solid var(--gold);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--gold);
-            font-weight: 600;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.8rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid var(--accent-teal);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--gold);
-            box-shadow: 0 0 10px rgba(255, 193, 7, 0.2);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary-blue);
-            padding: 2rem;
-            text-align: center;
-            border-top: 2px solid var(--accent-teal);
-        }
-
-        footer p {
-            color: var(--text-secondary);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            nav {
-                padding: 1rem;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                gap: 0.25rem;
-                padding: 1rem;
-                background: rgba(10, 22, 40, 0.98);
-                border-top: 1px solid rgba(0, 212, 212, 0.25);
-                box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 0.75rem 0.5rem;
-            }
-
-            .mobile-menu {
-                display: flex;
-            }
-
-            .hero-content,
-            .founder-content,
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-text h1 {
-                font-size: 2rem;
-            }
-
-            .section-header h2 {
-                font-size: 2rem;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero {
-                padding: 2rem 1rem;
-                margin-top: 70px;
-            }
-
-            .hero-text h1 {
-                font-size: 1.5rem;
-            }
-
-            .hero-tagline {
-                font-size: 1rem;
-            }
-
-            nav {
-                padding: 0.8rem;
-            }
-
-            .logo {
-                font-size: 1rem;
-            }
-
-            .courses-grid,
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenT4Tech Academy Lagos | Web Development, UI/UX, Data &amp; AI Courses</title>
+  <meta name="description" content="Learn tech at GenT4Tech Academy, Lekki Lagos. Web Development, UI/UX, Data, AI and Cybersecurity training, physical + online worldwide. Courses from ₦80,000.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#061a3a">
+  <link rel="canonical" href="https://ezedavid-portfolio.vercel.app/academy.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GenT4Tech Digital Solutions &amp; Academy">
+  <meta property="og:title" content="GenT4Tech Academy Lagos | Web Development, UI/UX, Data &amp; AI Courses">
+  <meta property="og:description" content="Learn tech at GenT4Tech Academy, Lekki Lagos. Web Development, UI/UX, Data, AI and Cybersecurity training, physical + online worldwide. Courses from ₦80,000.">
+  <meta property="og:url" content="https://ezedavid-portfolio.vercel.app/academy.html">
+  <meta property="og:image" content="https://ezedavid-portfolio.vercel.app/Styles/images/og-academy.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GenT4Tech Academy Lagos banner: Learn Tech. Build Your Future. Physical in Lagos, online worldwide. Courses from ₦80,000.">
+  <meta property="og:locale" content="en_NG">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GenT4Tech Academy Lagos | Web Development, UI/UX, Data &amp; AI Courses">
+  <meta name="twitter:description" content="Learn tech at GenT4Tech Academy, Lekki Lagos. Web Development, UI/UX, Data, AI and Cybersecurity training, physical + online worldwide. Courses from ₦80,000.">
+  <meta name="twitter:image" content="https://ezedavid-portfolio.vercel.app/Styles/images/og-academy.jpg">
+  <meta name="twitter:image:alt" content="GenT4Tech Academy Lagos banner: Learn Tech. Build Your Future.">
+
+  <link rel="icon" type="image/png" href="Styles/images/favicon.png" sizes="64x64">
+  <link rel="icon" type="image/png" href="Styles/images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="Styles/images/apple-touch-icon.png" sizes="180x180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="academy.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["EducationalOrganization", "LocalBusiness"],
+    "@id": "https://ezedavid-portfolio.vercel.app/academy.html#organization",
+    "name": "GenT4Tech Digital Solutions & Academy",
+    "alternateName": "GenT4Tech",
+    "slogan": "Turning Starters into Standouts.",
+    "description": "GenT4Tech Digital Solutions & Academy is a tech academy and digital solutions studio in Lekki Peninsula, Lagos, Nigeria, offering hands-on training in Web Development, UI/UX, Data, AI and Cybersecurity, physical in Lagos and online worldwide. We also build websites for businesses.",
+    "url": "https://ezedavid-portfolio.vercel.app/academy.html",
+    "logo": "https://ezedavid-portfolio.vercel.app/Styles/images/gent4tech-logo.png",
+    "image": "https://ezedavid-portfolio.vercel.app/Styles/images/og-academy.jpg",
+    "email": "gent4tech.academy@outlook.com",
+    "telephone": "+2348155246010",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Lekki Peninsula",
+      "addressLocality": "Lagos",
+      "addressRegion": "Lagos",
+      "addressCountry": "NG"
+    },
+    "areaServed": [
+      { "@type": "Country", "name": "Nigeria" },
+      { "@type": "Place", "name": "Online Worldwide" }
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Eze David Azubuike",
+      "jobTitle": "Frontend Engineer"
+    },
+    "knowsAbout": ["Web Development", "UI/UX Design", "Data Analysis", "Artificial Intelligence", "Cybersecurity", "App Development", "Graphic Design", "Digital Marketing"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "GenT4Tech Academy Courses",
+      "url": "https://ezedavid-portfolio.vercel.app/academy-course-catalog.html"
+    }
+  }
+  </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <header>
-        <nav>
-            <div class="logo">
-                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt="GenT4Tech Logo">
-                <span>GenT4Tech Academy</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#courses">Courses</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="academy-dashboard.html">Founder CV</a></li>
-                <li><a href="academy-student-dashboard.html">Student Dashboard</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="mobile-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Hero Section -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="academy.html#home" aria-label="GenT4Tech Digital Solutions and Academy home">
+        <img class="brand-logo" src="Styles/images/gent4tech-logo.png" alt="" width="48" height="48">
+        <span class="brand-copy">
+          <span class="brand-name">GenT4Tech</span>
+          <span class="brand-sub">Digital Solutions &amp; Academy</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="academy.html#home" class="active" aria-current="page">Home</a></li>
+          <li><a href="academy.html#about">About</a></li>
+          <li><a href="academy.html#courses">Courses</a></li>
+          <li><a href="academy-course-catalog.html">Course Catalog</a></li>
+          <li><a href="academy.html#services">Services</a></li>
+          <li><a href="academy.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
     <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Turning <span class="highlight">Starters to Standouts</span></h1>
-                <p class="hero-tagline">Are you ready to break into tech?</p>
-                <p class="hero-description">Join Nigeria's fast-growing purpose-driven tech academy training future-ready professionals with certified coaches, hands-on projects, and both online and offline classes.</p>
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary">Register Now</a>
-                    <a href="#courses" class="btn btn-secondary">Explore Courses</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt="GenT4Tech Academy Logo">
-            </div>
+      <div class="container hero-shell">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Lagos + Online</p>
+          <h1>Turning Starters into <span class="text-yellow">Standouts.</span></h1>
+          <p class="hero-tagline">Learn Tech. <span class="text-yellow">Build Your Future.</span></p>
+          <p class="hero-description">GenT4Tech is a tech academy in Lagos, Nigeria offering hands-on training in Web Development, UI/UX, Data, AI and Cybersecurity. Physical in Lagos + Online Worldwide.</p>
+          <p class="price-line">Courses from ₦80,000 <span aria-hidden="true">|</span> Flexible Payment Plans <span aria-hidden="true">|</span> Online classes at a reduced fee.</p>
+          <div class="hero-actions">
+            <a class="btn btn--yellow" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20learn%20more%20about%20your%20courses%20and%20services." target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.199.058-.373-.018-.522-.075-.149-.665-1.602-.912-2.194-.24-.579-.485-.502-.665-.511-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.214 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2.003c-5.514 0-9.997 4.483-9.997 9.997 0 1.763.461 3.483 1.335 4.999L2 22l5.123-1.343a9.96 9.96 0 0 0 4.881 1.26h.004c5.514 0 9.997-4.483 9.997-9.997 0-2.671-1.04-5.182-2.929-7.071a9.935 9.935 0 0 0-7.072-2.929zm0 18.165h-.003a8.3 8.3 0 0 1-4.23-1.159l-.303-.18-3.149.826.84-3.07-.198-.315a8.284 8.284 0 0 1-1.271-4.415c0-4.582 3.729-8.31 8.314-8.31 2.22 0 4.307.866 5.876 2.437a8.25 8.25 0 0 1 2.434 5.878c0 4.582-3.729 8.31-8.31 8.31z"/></svg>
+              Chat on WhatsApp
+            </a>
+            <a class="btn btn--outline-light" href="#courses">Explore Courses</a>
+          </div>
         </div>
+
+        <div class="hero-visual">
+          <figure class="banner-frame">
+            <img src="Styles/images/gent4tech-banner.jpg" alt="GenT4Tech Digital Solutions and Academy banner: Learn Tech. Build Your Future." width="1600" height="901" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="section-header">
-            <h2>About GenT4Tech Academy</h2>
-            <p class="subtitle">Empowering the next generation of tech professionals</p>
-        </div>
-        <div class="about-content">
-            <p><strong>Our Mission:</strong> To empower individuals from all backgrounds with premium, practical, and purpose-driven tech education — transforming complete beginners into industry-ready professionals through mentorship, innovation, and community-based learning.</p>
-            <p style="margin-top: 1.5rem;">At GenT4Tech Academy, we believe that everyone has the potential to excel in technology. We provide comprehensive training in web development, mobile development, cybersecurity, data analysis, QA testing, and UI/UX design. Our experienced and certified tutors deliver hands-on projects, real-world solutions, and personalized mentorship to ensure your success.</p>
-        </div>
+    <section class="value-strip" aria-label="Academy highlights">
+      <div class="container">
+        <ul class="value-list">
+          <li>Hands-On Projects</li>
+          <li>Mentorship</li>
+          <li>Beginner Friendly</li>
+          <li>Lagos + Online</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Founder Section -->
-    <section class="founder">
-        <div class="founder-content">
-            <div class="founder-image">
-                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/P-David-ProfilePic-nPv0OUi3knaTcCsteMtrl7ykiCkyVI.jpeg" alt="Eze David Azubuike, founder and CEO of GenT4Tech Academy">
-            </div>
-            <div class="founder-text">
-                <h3>Meet Your Founder & CEO</h3>
-                <h4 style="color: var(--accent-teal); margin-bottom: 1rem;">Eze David Azubuike (P.DAVID)</h4>
-                <p>With a passion for education and technology, Eze David Azubuike founded GenT4Tech Academy to bridge the gap between aspiring tech professionals and industry demands. His vision is to create a community where beginners can transform into standouts through practical learning, expert mentorship, and real-world project experience.</p>
-                <p>As an experienced tech educator and solutions architect, he leads the academy with a commitment to excellence, innovation, and student success. He believes that quality education is the foundation for a thriving tech ecosystem.</p>
-            </div>
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About GenT4Tech</p>
+          <h2 class="section-title">Practical tech skills, built for real life.</h2>
         </div>
+        <div class="about-copy">
+          <p>GenT4Tech Digital Solutions &amp; Academy is a Lagos-based tech academy and digital solutions studio.</p>
+          <p>We teach practical, project-first tech skills to complete beginners, onsite in Lagos and online worldwide.</p>
+          <p>Our motto is simple: <strong>Turning Starters into Standouts.</strong></p>
+        </div>
+      </div>
     </section>
 
-    <!-- Courses Section -->
-    <section class="courses" id="courses">
-        <div class="section-header">
-            <h2>Our Courses</h2>
-            <p class="subtitle">Expert-led training with certified coaches and hands-on projects</p>
+    <section class="section courses-section" id="courses">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">Flagship Courses</p>
+            <h2 class="section-title">Tech Courses in <span class="text-blue">Lagos</span></h2>
+          </div>
+          <p class="section-lede">Hands-on training with mentorship, real projects, and flexible payment plans.</p>
         </div>
-        <div class="courses-grid">
-            <div class="course-card">
-                <div class="course-icon">&lt;/&gt;</div>
-                <h3>Web Development Foundations</h3>
-                <p>Start building websites with HTML, CSS, and JavaScript through guided, hands-on practice.</p>
-                <p>8 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">R</div>
-                <h3>React.js Frontend Development</h3>
-                <p>Build interactive, component-based interfaces with React and modern frontend patterns.</p>
-                <p>10 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">N</div>
-                <h3>Next.js Full-Stack Web Apps</h3>
-                <p>Create full-stack web applications with Next.js and production-ready development practices.</p>
-                <p>12 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">T</div>
-                <h3>Tailwind CSS &amp; Modern UI Design</h3>
-                <p>Design responsive interfaces and build polished layouts with Tailwind CSS.</p>
-                <p>6 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">Py</div>
-                <h3>Python Programming for Beginners</h3>
-                <p>Learn programming fundamentals and write your first useful Python applications.</p>
-                <p>8 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">AI</div>
-                <h3>Introduction to Artificial Intelligence &amp; Prompt Engineering</h3>
-                <p>Explore AI concepts and learn to write effective prompts for generative tools.</p>
-                <p>6 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">RN</div>
-                <h3>Mobile App Development with React Native</h3>
-                <p>Build mobile applications for iOS and Android using React Native.</p>
-                <p>10 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">F</div>
-                <h3>UI/UX Design with Figma</h3>
-                <p>Learn user-centred design and create interface prototypes with Figma.</p>
-                <p>8 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">Git</div>
-                <h3>Git, GitHub &amp; Version Control</h3>
-                <p>Track changes, collaborate with others, and manage code with Git and GitHub.</p>
-                <p>4 weeks · Ages 11+</p>
-            </div>
-            <div class="course-card">
-                <div class="course-icon">v0</div>
-                <h3>Building Real Projects with AI Tools</h3>
-                <p>Build practical projects with AI-assisted tools including v0, Cursor, and ChatGPT.</p>
-                <p>6 weeks · Ages 11+</p>
-            </div>
+
+        <div class="course-grid">
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">WEB</span>
+            <h3>Web Development Foundations</h3>
+            <p class="course-meta"><span>Beginner</span><span>12 weeks</span></p>
+            <p class="course-outcome">Build and publish responsive websites with HTML, CSS and JavaScript.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20Web%20Development%20Foundations." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
+
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">UIUX</span>
+            <h3>UI/UX Design with Figma</h3>
+            <p class="course-meta"><span>Beginner</span><span>12 weeks</span></p>
+            <p class="course-outcome">Design clear, user-friendly interfaces and clickable prototypes in Figma.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20UI%2FUX%20Design%20with%20Figma." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
+
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">DATA</span>
+            <h3>Data Analysis</h3>
+            <p class="course-meta"><span>Intermediate</span><span>10 weeks</span></p>
+            <p class="course-outcome">Clean, analyse and present real data with confidence.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20Data%20Analysis." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
+
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">AI</span>
+            <h3>AI &amp; Prompt Engineering</h3>
+            <p class="course-meta"><span>Beginner</span><span>6 weeks</span></p>
+            <p class="course-outcome">Use AI tools effectively and write prompts that produce useful results.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20AI%20%26%20Prompt%20Engineering." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
+
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">CYBER</span>
+            <h3>Cybersecurity</h3>
+            <p class="course-meta"><span>Intermediate</span><span>12 weeks</span></p>
+            <p class="course-outcome">Learn practical security fundamentals and how to protect systems and data.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20Cybersecurity." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
+
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">PY</span>
+            <h3>Python for Beginners</h3>
+            <p class="course-meta"><span>Beginner</span><span>12 weeks</span></p>
+            <p class="course-outcome">Write your first Python programs and solve real problems step by step.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20Python%20for%20Beginners." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
+
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">RN</span>
+            <h3>React Native</h3>
+            <p class="course-meta"><span>Advanced</span><span>12 weeks</span></p>
+            <p class="course-outcome">Build cross-platform mobile apps for Android and iOS.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20React%20Native." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
+
+          <article class="course-card">
+            <span class="course-code" aria-hidden="true">GIT</span>
+            <h3>Git &amp; GitHub</h3>
+            <p class="course-meta"><span>Beginner</span><span>4 weeks</span></p>
+            <p class="course-outcome">Track code changes and collaborate on projects with confidence.</p>
+            <a class="btn btn--yellow btn--block" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20enroll%20in%20Git%20%26%20GitHub." target="_blank" rel="noopener noreferrer">Chat to Enroll</a>
+          </article>
         </div>
+
+        <div class="section-cta">
+          <a class="btn btn--navy" href="academy-course-catalog.html">View All 20 Courses</a>
+        </div>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="services-container">
-            <div class="section-header">
-                <h2>Our Services</h2>
-                <p class="subtitle">Building tech solutions for startups and companies</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-item">
-                    <h4>E-Commerce Websites</h4>
-                    <p>Custom e-commerce solutions designed to grow your online business.</p>
-                </div>
-                <div class="service-item">
-                    <h4>Investment Websites</h4>
-                    <p>Professional investment platforms built for trust and security.</p>
-                </div>
-                <div class="service-item">
-                    <h4>Real Estate Websites</h4>
-                    <p>Feature-rich real estate portals showcasing properties effectively.</p>
-                </div>
-                <div class="service-item">
-                    <h4>Company Websites</h4>
-                    <p>Professional corporate websites representing your brand with excellence.</p>
-                </div>
-                <div class="service-item">
-                    <h4>Courier Service Websites</h4>
-                    <p>Logistics and delivery solutions integrated with tracking systems.</p>
-                </div>
-                <div class="service-item">
-                    <h4>Loan Software</h4>
-                    <p>Complete loan management systems for financial institutions.</p>
-                </div>
-                <div class="service-item">
-                    <h4>Crypto Websites</h4>
-                    <p>Secure cryptocurrency platforms with advanced security features.</p>
-                </div>
-                <div class="service-item">
-                    <h4>School Management Systems</h4>
-                    <p>Complete educational management solutions for institutions.</p>
-                </div>
-            </div>
+    <section class="section solutions-section" id="services">
+      <div class="container solutions-grid">
+        <div>
+          <p class="eyebrow eyebrow--yellow">Digital Solutions</p>
+          <h2 class="solutions-title">We Also Build <span class="text-yellow">Websites</span> for Businesses</h2>
+          <p class="solutions-copy">Company, e-commerce, real estate, school and courier websites that bring customers online.</p>
+          <a class="btn btn--yellow" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer">Get a Website on WhatsApp</a>
         </div>
+
+        <ul class="solutions-list" aria-label="Website types we build">
+          <li><strong>Company websites</strong><span>Present your business clearly and win trust online.</span></li>
+          <li><strong>E-commerce stores</strong><span>Sell products with a smooth online shopping experience.</span></li>
+          <li><strong>Real estate websites</strong><span>Showcase properties and capture serious enquiries.</span></li>
+          <li><strong>School websites</strong><span>Share admissions, programmes and updates in one place.</span></li>
+          <li><strong>Courier websites</strong><span>Explain your delivery services and make booking easy.</span></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="section-header">
-            <h2>Get In Touch</h2>
-            <p class="subtitle">Ready to start your tech journey?</p>
+    <section class="section why-section">
+      <div class="container why-grid">
+        <div>
+          <p class="eyebrow">Why GenT4Tech</p>
+          <h2 class="section-title">Why Choose <span class="text-blue">GenT4Tech Academy</span></h2>
         </div>
-        <div class="contact-content">
-            <div class="contact-info">
-                <h3 style="margin-bottom: 1.5rem; color: var(--gold);">Contact Information</h3>
-                <div class="contact-item">
-                    <div class="contact-icon">📍</div>
-                    <div class="contact-text">
-                        <h4>Location</h4>
-                        <p>Lekki Peninsula, Lagos, Nigeria</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">📞</div>
-                    <div class="contact-text">
-                        <h4>Phone</h4>
-                        <p><a href="tel:+234815524601">+234 815-524-6010</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">✉️</div>
-                    <div class="contact-text">
-                        <h4>Academy Email</h4>
-                        <p><a href="mailto:GenT4Tech.Academy@outlook.com">GenT4Tech.Academy@outlook.com</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">✉️</div>
-                    <div class="contact-text">
-                        <h4>Personal Email</h4>
-                        <p><a href="mailto:ezedavidazubuike@gmail.com">ezedavidazubuike@gmail.com</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">🌐</div>
-                    <div class="contact-text">
-                        <h4>Class Format</h4>
-                        <p>Online & Offline Classes Available</p>
-                    </div>
-                </div>
-            </div>
-            <form class="contact-form" action="mailto:GenT4Tech.Academy@outlook.com?subject=Academy%20enquiry" method="post" enctype="text/plain">
-                <div class="form-group">
-                    <label for="name">Your Name</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Your Email</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone">
-                </div>
-                <div class="form-group">
-                    <label for="course">Interested Course</label>
-                    <input type="text" id="course" name="course" placeholder="e.g., Web Development">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Prepare Message</button>
-                <div id="academyContactFeedback" class="form-feedback" role="status" aria-live="polite" hidden>
-                    <p>Your message is ready. Choose email and WhatsApp; each app will open with the message, and you&apos;ll need to press Send there.</p>
-                    <p><a id="academyEmailLink">Send by email</a> · <a id="academyWhatsAppLink" target="_blank" rel="noopener noreferrer">Send by WhatsApp</a></p>
-                </div>
-            </form>
-        </div>
+
+        <ul class="why-list">
+          <li>
+            <h3>Real portfolio projects</h3>
+            <p>You learn by building work you can show.</p>
+          </li>
+          <li>
+            <h3>Step-by-step beginner teaching</h3>
+            <p>Complex topics are broken into clear, practical lessons.</p>
+          </li>
+          <li>
+            <h3>Physical + online</h3>
+            <p>Learn onsite in Lagos or join online from anywhere in the world.</p>
+          </li>
+          <li>
+            <h3>Flexible payment plans</h3>
+            <p>Start with a plan that works for you. Details are shared on WhatsApp.</p>
+          </li>
+          <li>
+            <h3>Mentorship</h3>
+            <p>You get feedback and guidance as you build.</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 GenT4Tech Academy. All rights reserved. Turning Starters to Standouts.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Hashtags: #GenT4Tech #TechSkillsThatPay #StarterToStandout #TechIsTheFuture</p>
-    </footer>
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow eyebrow--yellow">Contact</p>
+          <h2 class="section-title">Contact GenT4Tech in Lekki Lagos</h2>
+          <p class="contact-intro">Chat with our team about a course, a payment plan, or a website for your business.</p>
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenu = document.querySelector('.mobile-menu');
-        const navLinks = document.querySelector('.nav-links');
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">WhatsApp</span>
+              <a href="https://wa.me/2348155246010" target="_blank" rel="noopener noreferrer">+234 815 524 6010</a>
+            </li>
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:gent4tech.academy@outlook.com">gent4tech.academy@outlook.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              <span>Lekki Peninsula, Lagos, Nigeria</span>
+            </li>
+            <li>
+              <span class="contact-label">Class formats</span>
+              <span>Physical in Lagos + Online Worldwide</span>
+            </li>
+          </ul>
+        </div>
 
-        if (mobileMenu) {
-            mobileMenu.addEventListener('click', () => {
-                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-            });
-        }
+        <form class="contact-form" id="whatsappForm">
+          <h3>Send a message on WhatsApp</h3>
+          <p class="form-note">Fill in a few details and WhatsApp will open with your message ready to send.</p>
 
-        // Active Link Highlighting
-        const links = document.querySelectorAll('.nav-links a');
-        links.forEach(link => {
-            link.addEventListener('click', function() {
-                links.forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
-                if (this.getAttribute('href').startsWith('#') && navLinks.style.display === 'flex') {
-                    navLinks.style.display = 'none';
-                }
-            });
-        });
+          <div class="form-field">
+            <label for="contactName">Name</label>
+            <input id="contactName" name="name" type="text" autocomplete="name" required placeholder="Your full name">
+          </div>
 
-        // Prepare user-controlled email and WhatsApp drafts; delivery requires the visitor to press Send.
-        const form = document.querySelector('.contact-form');
-        const formFeedback = document.getElementById('academyContactFeedback');
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const values = {
-                name: document.getElementById('name').value.trim(),
-                email: document.getElementById('email').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
-                course: document.getElementById('course').value.trim(),
-                message: document.getElementById('message').value.trim()
-            };
-            const body = [
-                `Name: ${values.name}`,
-                `Email: ${values.email}`,
-                `Phone: ${values.phone || 'Not provided'}`,
-                `Course: ${values.course || 'Not provided'}`,
-                `Message: ${values.message}`
-            ].join('\n');
-            document.getElementById('academyEmailLink').href = `mailto:GenT4Tech.Academy@outlook.com?subject=${encodeURIComponent('GenT4Tech Academy enquiry')}&body=${encodeURIComponent(body)}`;
-            document.getElementById('academyWhatsAppLink').href = `https://wa.me/2348155246010?text=${encodeURIComponent(body)}`;
-            formFeedback.hidden = false;
-            formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
+          <div class="form-field">
+            <label for="contactInterest">Interested in Course/Website</label>
+            <input id="contactInterest" name="interest" type="text" required placeholder="e.g., UI/UX Design or a company website">
+          </div>
 
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
+          <div class="form-field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" placeholder="Tell us what you would like to learn or build."></textarea>
+          </div>
+
+          <button class="btn btn--yellow btn--block" type="submit">Send via WhatsApp</button>
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="academy.html#home" aria-label="GenT4Tech Digital Solutions and Academy home">
+            <img class="brand-logo" src="Styles/images/gent4tech-logo.png" alt="" width="48" height="48" loading="lazy">
+            <span class="brand-copy">
+              <span class="brand-name">GenT4Tech</span>
+              <span class="brand-sub">Digital Solutions &amp; Academy</span>
+            </span>
+          </a>
+          <p class="footer-motto">Turning Starters into Standouts.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="academy.html#home">Home</a></li>
+            <li><a href="academy.html#about">About</a></li>
+            <li><a href="academy.html#courses">Courses</a></li>
+            <li><a href="academy-course-catalog.html">Course Catalog</a></li>
+            <li><a href="academy.html#services">Services</a></li>
+            <li><a href="academy.html#contact">Contact</a></li>
+            <li><a href="academy-dashboard.html">Founder Profile</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Contact</h2>
+          <div class="footer-contact">
+            <a href="https://wa.me/2348155246010" target="_blank" rel="noopener noreferrer">+234 815 524 6010</a>
+            <a href="mailto:gent4tech.academy@outlook.com">gent4tech.academy&#8203;@outlook.com</a>
+            <span>Lekki Peninsula, Lagos, Nigeria</span>
+            <span>Physical in Lagos + Online Worldwide</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> GenT4Tech Digital Solutions &amp; Academy. All rights reserved.</p>
+        <p>Turning Starters into Standouts.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/2348155246010?text=Hello%20GenT4Tech%2C%20I%20want%20to%20learn%20more%20about%20your%20courses%20and%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with GenT4Tech on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.199.058-.373-.018-.522-.075-.149-.665-1.602-.912-2.194-.24-.579-.485-.502-.665-.511-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.214 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2.003c-5.514 0-9.997 4.483-9.997 9.997 0 1.763.461 3.483 1.335 4.999L2 22l5.123-1.343a9.96 9.96 0 0 0 4.881 1.26h.004c5.514 0 9.997-4.483 9.997-9.997 0-2.671-1.04-5.182-2.929-7.071a9.935 9.935 0 0 0-7.072-2.929zm0 18.165h-.003a8.3 8.3 0 0 1-4.23-1.159l-.303-.18-3.149.826.84-3.07-.198-.315a8.284 8.284 0 0 1-1.271-4.415c0-4.582 3.729-8.31 8.314-8.31 2.22 0 4.307.866 5.876 2.437a8.25 8.25 0 0 1 2.434 5.878c0 4.582-3.729 8.31-8.31 8.31z"/></svg>
+  </a>
+
+  <script src="academy-site.js" defer></script>
 </body>
 </html>

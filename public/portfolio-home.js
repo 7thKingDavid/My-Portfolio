@@ -12,8 +12,14 @@ menuToggle.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
 });
 
-navLinks.querySelectorAll("a").forEach((link) => {
+document.querySelectorAll(".site-header a").forEach((link) => {
   link.addEventListener("click", () => setMenuOpen(false));
+});
+
+document.addEventListener("click", (event) => {
+  if (!navLinks.classList.contains("open")) return;
+  if (navLinks.contains(event.target) || menuToggle.contains(event.target)) return;
+  setMenuOpen(false);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -41,4 +47,36 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 } else {
   document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+}
+
+const cvDialog = document.getElementById("cvDialog");
+const cvOpeners = document.querySelectorAll("[data-cv-open]");
+
+if (cvDialog && typeof cvDialog.showModal === "function") {
+  let lastTrigger = null;
+
+  cvOpeners.forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      lastTrigger = trigger;
+      setMenuOpen(false);
+      cvDialog.showModal();
+      document.body.classList.add("cv-open");
+      cvDialog.querySelector(".cv-scroll")?.focus({ preventScroll: true });
+    });
+  });
+
+  cvDialog.querySelectorAll("[data-cv-close]").forEach((button) => {
+    button.addEventListener("click", () => cvDialog.close());
+  });
+
+  cvDialog.addEventListener("click", (event) => {
+    if (event.target === cvDialog) cvDialog.close();
+  });
+
+  cvDialog.addEventListener("close", () => {
+    document.body.classList.remove("cv-open");
+    const target = lastTrigger?.offsetParent ? lastTrigger : menuToggle;
+    if (target?.offsetParent) target.focus({ preventScroll: true });
+  });
 }

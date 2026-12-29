@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GenT4Tech Academy | Student Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Student portal for GenT4Tech Digital Solutions &amp; Academy learners — track your courses, screening and onboarding.">
+<title>GenT4Tech Digital Solutions &amp; Academy | Student Portal</title>
+<link rel="icon" type="image/png" href="Styles/images/favicon.png">
 <style>
 :root{--navy:#102d63;--blue:#1764df;--blue2:#eaf2ff;--ink:#14213d;--muted:#64748b;--line:#e4ebf5;--bg:#f5f8fd;--white:#fff;--shadow:0 8px 24px rgba(24,62,120,.08)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 .sidebar{background:linear-gradient(180deg,#102f68,#0d2754);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:24px}
-.brand{text-align:center;padding:4px 8px 24px;border-bottom:1px solid #345184}.brand-logo{display:block;margin:0 auto 10px;width:56px;height:56px;border-radius:14px;object-fit:cover;background:#fff}.brand h2{font-size:19px;line-height:1.15;margin:0}.brand small{display:block;color:#a9c6f4;margin-top:7px;font-size:11px;letter-spacing:.08em}.course-heading{justify-content:flex-start}.course-heading .section-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#fff}
+.brand{text-align:center;padding:4px 8px 24px;border-bottom:1px solid #345184}.brand-logo{display:block;margin:0 auto 10px;width:56px;height:56px;border-radius:50%;object-fit:contain}.brand h2{font-size:19px;line-height:1.15;margin:0}.brand small{display:block;color:#ffd84d;margin-top:7px;font-size:10px;letter-spacing:.08em}.course-heading{justify-content:flex-start}.course-heading .section-logo{width:38px;height:38px;border-radius:50%;object-fit:contain}
 .nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dbe8ff;padding:12px 13px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:550}.nav button .ico{width:22px;text-align:center;font-size:17px}.nav button:hover,.nav button.active{background:#1764df;color:white;box-shadow:0 6px 16px #071d4540}.portal-links{display:grid;gap:8px;padding-top:10px;border-top:1px solid #345184}.portal-links a{color:#c5d8f7;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:650}.portal-links a:hover{background:#153e7d;color:white}.profile-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid #dce8f7}
 .sidebar-note{margin-top:auto;background:#153e7d;border:1px solid #2c5593;border-radius:16px;padding:18px;text-align:center}.sidebar-note .cap{font-size:29px}.sidebar-note strong{display:block;margin:8px 0 4px}.sidebar-note p{font-size:12px;color:#c8dcff;margin:0}
 main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.topbar h1{font-size:25px;margin:0;letter-spacing:-.04em}.profile{display:flex;align-items:center;gap:10px;color:#334155;font-weight:600}.avatar{width:36px;height:36px;border-radius:50%;background:#1764df;color:white;display:grid;place-items:center;font-size:12px}
@@ -30,7 +33,7 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><img class="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt="GenT4Tech Academy logo"><div><h2>GenT4Tech Academy</h2><small>LEARN • BUILD • GROW</small></div></div>
+  <div class="brand"><img class="brand-logo" src="Styles/images/gent4tech-logo.png" alt="GenT4Tech Digital Solutions &amp; Academy logo" width="56" height="56"><div><h2>GenT4Tech</h2><small>DIGITAL SOLUTIONS &amp; ACADEMY</small></div></div>
   <nav class="nav" aria-label="Main navigation">
     <button class="active" data-view="dashboard"><span class="ico">⌂</span>Dashboard</button>
     <button data-view="courses"><span class="ico">▤</span>Courses</button>
@@ -39,13 +42,14 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
   </nav>
   <nav class="portal-links" aria-label="Academy resources">
     <a href="academy.html">Academy home</a>
-    <a href="academy-dashboard.html">Founder CV</a>
+    <a href="academy-course-catalog.html">Course Catalog</a>
+    <a href="academy-dashboard.html">Founder Profile</a>
   </nav>
-  <div class="sidebar-note"><div class="cap">✦</div><strong>Learn. Build. Grow.</strong><p>Turning Starters to Standouts</p></div>
+  <div class="sidebar-note"><div class="cap">✦</div><strong>Learn. Build. Grow.</strong><p>Turning Starters into Standouts.</p></div>
 </aside>
 <main>
-  <header class="topbar"><h1 id="pageTitle">GenT4Tech Academy</h1><div class="profile"><img class="profile-photo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/P-David-ProfilePic-nPv0OUi3knaTcCsteMtrl7ykiCkyVI.jpeg" alt="Eze David Azubuike, academy founder"><span>Student Portal</span></div></header>
-  <section class="hero"><p>Welcome to your next chapter</p><h2>Turning Starters to <span>Standouts</span></h2></section>
+  <header class="topbar"><h1 id="pageTitle">GenT4Tech Digital Solutions &amp; Academy</h1><div class="profile"><img class="profile-photo" src="Styles/images/eze-david-profile.jpg" alt="Eze David Azubuike, academy founder" width="36" height="36"><span>Student Portal</span></div></header>
+  <section class="hero"><p>Welcome to your next chapter</p><h2>Turning Starters into <span>Standouts.</span></h2></section>
 
   <section id="dashboard" class="view active">
     <div class="delivery">
@@ -62,7 +66,7 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
   </section>
 
   <section id="courses" class="view">
-    <div class="section-head course-heading"><img class="section-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/images-HWX7uihOizkaRHck4JhcngegJAooTD.jpeg" alt=""><h2>Course Catalogue</h2><span class="count">10 learning paths</span></div>
+    <div class="section-head course-heading"><img class="section-logo" src="Styles/images/gent4tech-logo.png" alt="" width="38" height="38"><h2>Course Catalogue</h2><span class="count">10 learning paths</span></div>
     <p class="muted">Explore the available programmes and select a course to view its details.</p>
     <div class="toolbar"><div class="search"><input id="searchInput2" type="search" placeholder="Find a course..."></div></div>
     <div class="course-grid" id="courseGrid2"></div>
@@ -115,7 +119,7 @@ main{min-width:0;padding:25px 30px 35px}.topbar{display:flex;justify-content:spa
       </form>
     </div>
   </section>
-  <div class="footer">© GenT4Tech Academy · Turning Starters to Standouts</div>
+  <div class="footer">© GenT4Tech Digital Solutions &amp; Academy · Turning Starters into Standouts.</div>
 </main>
 </div>
 
@@ -138,7 +142,7 @@ const courses=[
 const money=n=>"₦"+n.toLocaleString("en-NG");
 function card(c,i){return `<article class="course"><div class="course-art">${c.icon}</div><h3>${c.name}${c.sub?`<br><span style="font-size:11px;font-weight:600;color:#53647e">(${c.sub})</span>`:""}</h3><div class="meta"><span>◷ ${c.weeks} weeks</span><span>•</span><span>♟ Ages ${c.age}</span></div><div class="price">${money(c.price)}</div><div class="card-actions"><button onclick="openCourse(${i})">View details</button><button class="primary" onclick="chooseCourse(${i})">Enquire</button></div></article>`}
 function render(target,filter="",sort="default"){let list=courses.map((c,i)=>({...c,index:i})).filter(c=>(c.name+" "+c.sub).toLowerCase().includes(filter.toLowerCase()));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="short")list.sort((a,b)=>a.weeks-b.weeks);document.getElementById(target).innerHTML=list.length?list.map(c=>card(c,c.index)).join(""):`<div class="empty">No courses match your search.</div>`}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));const titles={dashboard:"GenT4Tech Academy",courses:"Courses",screening:"Screening",onboarding:"Onboarding"};document.getElementById("pageTitle").textContent=titles[id];window.scrollTo({top:0,behavior:"smooth"})}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));const titles={dashboard:"GenT4Tech Digital Solutions & Academy",courses:"Courses",screening:"Screening",onboarding:"Onboarding"};document.getElementById("pageTitle").textContent=titles[id];window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("modeNotice").innerHTML=b.dataset.mode==="online"?'ⓘ <span>Online class prices will be discussed during registration.</span>':'ⓘ <span>Onsite (On-ground) classes are available for in-person learning.</span>'}));
 document.getElementById("searchInput").addEventListener("input",e=>render("courseGrid",e.target.value,document.getElementById("sortSelect").value));

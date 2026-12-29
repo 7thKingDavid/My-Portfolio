@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /academy-dashboard.html
+Disallow: /academy-student-dashboard.html
+Disallow: /resume.html
+
+Sitemap: https://ezedavid-portfolio.vercel.app/sitemap.xml
