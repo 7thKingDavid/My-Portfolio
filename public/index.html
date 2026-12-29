@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071b35" />
-  <meta name="description" content="Eze David Azubuike is a frontend developer, digital solutions specialist, and founder of GenT4Tech Academy." />
+  <meta name="description" content="Eze David Azubuike is a Frontend Engineer in Lagos, Nigeria building fast websites with React, Next.js and Tailwind CSS. Founder of GenT4Tech Academy." />
   <title>Eze David Azubuike | Frontend Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#academy">Academy</a>
-        <a href="./Styles/images/Eze_David_Azubuike_CV.pdf" download="Eze_David_Azubuike_CV.pdf">CV</a>
+        <a href="./Styles/images/Eze_David_Azubuike_CV.pdf" data-cv-open>CV</a>
         <a href="#contact" class="nav-cta">Get in touch <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -47,7 +47,7 @@
           <p class="hero-description">Founder of GenT4Tech Digital Solutions & Academy and a <strong>frontend developer</strong> with a technical foundation in Electrical/Electronics Engineering. I build and deploy digital experiences, teach practical tech skills, and coordinate people and projects.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://wa.me/2348155246010" target="_blank" rel="noopener noreferrer">Get in touch <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="./Styles/images/Eze_David_Azubuike_CV.pdf" download="Eze_David_Azubuike_CV.pdf">View my CV <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="./Styles/images/Eze_David_Azubuike_CV.pdf" data-cv-open>View my CV <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-contact">
             <a href="tel:+2348155246010"><span class="contact-icon" aria-hidden="true">☎</span> +234 815 524 6010</a>
@@ -128,7 +128,7 @@
 
     <section class="section academy-section" id="academy">
       <div class="container academy-card reveal">
-        <div class="academy-identity"><img src="./Styles/images/gent4tech-logo.png" alt="GenT4Tech Academy logo" width="512" height="512" loading="lazy" /><span>FOUNDER & CEO</span></div>
+        <div class="academy-identity"><img src="./Styles/images/gent4tech-logo.png" alt="GenT4Tech Digital Solutions &amp; Academy logo — Turning Starters into Standouts" width="720" height="716" loading="lazy" /><span>FOUNDER &amp; CEO</span></div>
         <div class="academy-copy"><p class="section-index">06 / THE ACADEMY</p><h2>Turning starters<br><span>to standouts.</span></h2><p>GenT4Tech Digital Solutions & Academy helps beginners grow into confident, work-ready tech learners through practical courses, expert-led instruction, and hands-on projects.</p><a class="button button-primary" href="./academy.html">Explore the academy <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
@@ -142,7 +142,175 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#home"><img class="brand-logo" src="./Styles/images/logo.png" alt="" /><span class="brand-name">Eze David <b>Azubuike</b></span></a><span>© <span id="year"></span> Eze David Azubuike</span><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+  <footer class="footer site-footer" aria-labelledby="footerHeading">
+    <h2 class="sr-only" id="footerHeading">Portfolio footer</h2>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand footer-brand" href="#home" aria-label="Eze David Azubuike — back to top">
+            <img class="brand-logo" src="./Styles/images/logo.png" alt="" width="42" height="42" />
+            <span class="brand-name">Eze David <b>Azubuike</b></span>
+          </a>
+          <p class="footer-about">Frontend Engineer in Lagos, Nigeria, building fast and accessible websites with React, Next.js and Tailwind CSS — and training the next wave of developers through GenT4Tech Digital Solutions &amp; Academy.</p>
+          <p class="footer-status"><span class="status-dot" aria-hidden="true"></span> Open to remote, hybrid and on-site roles</p>
+          <a class="button footer-cv" href="./Styles/images/Eze_David_Azubuike_CV.pdf" data-cv-open>Preview my CV <span aria-hidden="true">↗</span></a>
+        </div>
+        <nav class="footer-col" aria-label="Portfolio sections">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#about">About me</a></li>
+            <li><a href="#skills">Core skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects &amp; GitHub</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Services">
+          <h3>What I do</h3>
+          <ul>
+            <li><a href="#skills">Frontend development</a></li>
+            <li><a href="#skills">Website design &amp; deployment</a></li>
+            <li><a href="#skills">Virtual assistance</a></li>
+            <li><a href="#skills">Leadership &amp; coordination</a></li>
+            <li><a href="#academy">Tech education &amp; mentorship</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="GenT4Tech Academy">
+          <h3>GenT4Tech Academy</h3>
+          <ul>
+            <li><a href="./academy.html">About the academy</a></li>
+            <li><a href="./academy-course-catalog.html">Course catalog</a></li>
+            <li><a href="./academy.html#courses">Tech courses in Lagos</a></li>
+            <li><a href="./academy.html#services">Websites for businesses</a></li>
+            <li><a href="./academy.html#contact">Enrol or ask a question</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col footer-contact">
+          <h3>Get in touch</h3>
+          <ul>
+            <li><a href="mailto:ezedavidazubuike@gmail.com">ezedavidazubuike@gmail.com</a></li>
+            <li><a href="tel:+2348155246010">+234 815 524 6010</a></li>
+            <li><a href="https://wa.me/2348155246010" target="_blank" rel="noopener noreferrer">WhatsApp me <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/7thKingDavid" target="_blank" rel="noopener noreferrer">GitHub — 7thKingDavid <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/eze-david-azubuike/" target="_blank" rel="noopener noreferrer">LinkedIn — Eze David Azubuike <span aria-hidden="true">↗</span></a></li>
+            <li><span class="footer-note">Lekki Peninsula, Lagos, Nigeria<br />Physical in Lagos · Online worldwide</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Eze David Azubuike. All rights reserved.</p>
+        <p class="footer-motto">GenT4Tech Digital Solutions &amp; Academy — <span>Turning Starters into Standouts.</span></p>
+        <a href="#home" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="cv-modal" id="cvDialog" aria-labelledby="cvDialogTitle">
+    <div class="cv-panel">
+      <header class="cv-topbar">
+        <div>
+          <p class="cv-overline">CURRICULUM VITAE</p>
+          <h2 id="cvDialogTitle">Eze David Azubuike</h2>
+          <p class="cv-role">Frontend Engineer · Founder, GenT4Tech Digital Solutions &amp; Academy</p>
+        </div>
+        <div class="cv-topbar-actions">
+          <a class="button button-download" href="./Styles/images/Eze_David_Azubuike_CV.pdf" download="Eze_David_Azubuike_CV.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+          <button class="cv-close" type="button" data-cv-close aria-label="Close CV preview"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="cv-scroll" tabindex="0" aria-label="CV preview, scrollable">
+        <article class="cv-document">
+          <header class="cv-doc-head">
+            <div>
+              <h3>Eze David Azubuike</h3>
+              <p class="cv-doc-title">Frontend Engineer</p>
+              <div class="cv-doc-contact">
+                <span>Lagos, Nigeria</span>
+                <span>+234 815 524 6010</span>
+                <span>ezedavidazubuike@gmail.com</span>
+                <span>linkedin.com/in/eze-david-azubuike</span>
+                <span>github.com/7thKingDavid</span>
+              </div>
+            </div>
+            <img src="./Styles/images/eze-david-profile.jpg" alt="Portrait of Eze David Azubuike" width="84" height="84" />
+          </header>
+
+          <section class="cv-doc-section" aria-labelledby="cvSummary">
+            <h4 id="cvSummary">Professional Summary</h4>
+            <p>Results-driven professional with a background in Electrical/Electronics Engineering and strong practical skills in frontend web development, administrative support, and leadership. Experienced in building fast, modern digital solutions, coordinating teams, and delivering quality work. Currently open to new opportunities where I can add value through technical ability, communication, and reliability.</p>
+          </section>
+
+          <section class="cv-doc-section" aria-labelledby="cvSkills">
+            <h4 id="cvSkills">Core Skills</h4>
+            <ul class="cv-skill-list">
+              <li>Frontend Web Development (React, Next.js, HTML, CSS, JavaScript)</li>
+              <li>Website Design &amp; Deployment</li>
+              <li>Virtual Assistance &amp; Administrative Support</li>
+              <li>Leadership &amp; Team Coordination</li>
+              <li>Communication &amp; Presentation</li>
+              <li>Problem Solving &amp; Project Delivery</li>
+              <li>Content Creation</li>
+            </ul>
+          </section>
+
+          <section class="cv-doc-section" aria-labelledby="cvExperience">
+            <h4 id="cvExperience">Professional Experience</h4>
+            <div class="cv-role-item">
+              <h5>Frontend Developer &amp; Digital Solutions</h5>
+              <p class="cv-role-meta">Freelance / GenT4Tech Academy · 2023 – Present</p>
+              <ul class="cv-bullets">
+                <li>Designed and developed functional websites for clients and personal projects</li>
+                <li>Trained individuals in frontend development and digital skills</li>
+                <li>Managed projects from concept to deployment using modern tools</li>
+              </ul>
+            </div>
+            <div class="cv-role-item">
+              <h5>Administrative &amp; Support Roles</h5>
+              <p class="cv-role-meta">Remote &amp; On-site Support · 2023 – Present</p>
+              <ul class="cv-bullets">
+                <li>Provided virtual assistance including scheduling, correspondence, and task coordination</li>
+                <li>Supported teams with organization, communication, and follow-up processes</li>
+              </ul>
+            </div>
+            <div class="cv-role-item">
+              <h5>Leadership &amp; Coordination</h5>
+              <p class="cv-role-meta">Youth &amp; Ministry Leadership · Ongoing</p>
+              <ul class="cv-bullets">
+                <li>Led teams, coordinated programs, and managed communication across groups</li>
+                <li>Organized events and provided consistent support to leadership structures</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cv-doc-section" aria-labelledby="cvEducation">
+            <h4 id="cvEducation">Education &amp; Certifications</h4>
+            <ul class="cv-bullets">
+              <li><strong>Higher National Diploma (HND)</strong> — Electrical/Electronics Engineering (Telecommunication)</li>
+              <li><strong>National Diploma (ND)</strong> — Electrical/Electronics Engineering</li>
+              <li><strong>Frontend Development Certifications</strong> — Codecademy, FreeCodeCamp</li>
+              <li><strong>Virtual Assistant Training</strong></li>
+              <li><strong>Computer Science</strong> — Currently pursuing, University of the People Scholarship</li>
+            </ul>
+          </section>
+
+          <section class="cv-doc-section" aria-labelledby="cvAdditional">
+            <h4 id="cvAdditional">Additional Information</h4>
+            <ul class="cv-skill-list">
+              <li>Strong written and verbal communication skills</li>
+              <li>Open to remote, hybrid, or on-site opportunities</li>
+              <li>Comfortable working independently or in a team</li>
+              <li>Available to start immediately</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <footer class="cv-modal-foot">
+        <span>One-page PDF · Last updated 2026</span>
+        <a href="./Styles/images/Eze_David_Azubuike_CV.pdf" target="_blank" rel="noopener">Open the PDF in a new tab <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+  </dialog>
   <script src="./portfolio-home.js" defer></script>
 </body>
 </html>

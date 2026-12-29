@@ -42,3 +42,34 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
 }
+
+const cvDialog = document.getElementById("cvDialog");
+const cvOpeners = document.querySelectorAll("[data-cv-open]");
+
+if (cvDialog && typeof cvDialog.showModal === "function") {
+  let lastTrigger = null;
+
+  cvOpeners.forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      lastTrigger = trigger;
+      setMenuOpen(false);
+      cvDialog.showModal();
+      document.body.classList.add("cv-open");
+      cvDialog.querySelector(".cv-scroll")?.focus({ preventScroll: true });
+    });
+  });
+
+  cvDialog.querySelectorAll("[data-cv-close]").forEach((button) => {
+    button.addEventListener("click", () => cvDialog.close());
+  });
+
+  cvDialog.addEventListener("click", (event) => {
+    if (event.target === cvDialog) cvDialog.close();
+  });
+
+  cvDialog.addEventListener("close", () => {
+    document.body.classList.remove("cv-open");
+    lastTrigger?.focus({ preventScroll: true });
+  });
+}
